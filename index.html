@@ -381,7 +381,7 @@
       <div id="featured-video-stage" class="relative aspect-video bg-black overflow-hidden">
         <iframe
           id="featured-yt-iframe"
-          src="https://www.youtube-nocookie.com/embed/ds4suymQrZE?rel=0&modestbranding=1&playsinline=1"
+          src="https://youtu.be/ds4suymQrZE?si=2MyBDIvp8ymFouy2"
           title="Jejak Wang Lesap — Featured Documentary Video"
           class="w-full h-full border-0"
           loading="lazy"
@@ -406,7 +406,7 @@
             class="px-3.5 py-1.5 rounded-lg bg-obsidian-800 hover:bg-gold-400 text-gold-300 hover:text-obsidian-950 font-mono text-xs font-extrabold uppercase border border-gold-400/40 transition">
             ⛶ Theater Mode
           </button>
-          <a href="https://youtu.be/ds4suymQrZE" target="_blank" rel="noopener noreferrer"
+          <a href="https://youtu.be/ds4suymQrZE?si=2MyBDIvp8ymFouy2" target="_blank" rel="noopener noreferrer"
             class="px-3.5 py-1.5 rounded-lg bg-crimson-600 hover:bg-crimson-500 text-white font-mono text-xs font-extrabold uppercase border border-gold-400/50 transition">
             Tonton di YouTube ↗
           </a>
@@ -1229,7 +1229,7 @@
       const status = document.getElementById('player-server-status');
       if (!iframe) return;
       useNoCookieEmbed = !useNoCookieEmbed;
-      const host = useNoCookieEmbed ? 'https://www.youtube-nocookie.com' : 'https://www.youtube.com';
+      const host = useNoCookieEmbed ? 'https://youtu.be/ds4suymQrZE?si=2MyBDIvp8ymFouy2https://youtu.be/ds4suymQrZE?si=2MyBDIvp8ymFouy2' : 'https://www.youtube.com';
       iframe.src = `${host}/embed/ds4suymQrZE?rel=0&modestbranding=1&playsinline=1`;
       if (status) {
         status.innerHTML = `SERVER: ${useNoCookieEmbed ? 'YOUTUBE NO-COOKIE' : 'YOUTUBE STANDARD'} // ID: <span class="text-gold-400">ds4suymQrZE</span>`;
