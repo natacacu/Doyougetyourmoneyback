@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JEJAK WANG LESAP | Money Scam: Do You Get Your Money Back?</title>
+
+  <!-- Google Fonts: Inter (High-Impact Editorial) & JetBrains Mono (Forensic Tags / Data) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration: Fierce Crimson, Gold & Obsidian Noir Palette -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            obsidian: {
+              950: '#070709',
+              900: '#0E0E12',
+              800: '#16161C',
+              700: '#22222B'
+            },
+            crimson: {
+              500: '#EF4444',
+              600: '#DC2626',
+              700: '#B91C1C',
+              800: '#991B1B',
+              900: '#7F1D1D',
+              950: '#450A0A'
+            },
+            gold: {
+              200: '#FEF08A',
+              300: '#FDE047',
+              400: '#FACC15',
+              500: '#EAB308'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Animations for Roaming Walking Ringgit Notes -->
+  <style>
+    @keyframes moneyWalkBob {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-5px) rotate(2deg); }
+    }
+    @keyframes legStrideLeft {
+      0%, 100% { transform: rotate(-22deg); }
+      50% { transform: rotate(24deg); }
+    }
+    @keyframes legStrideRight {
+      0%, 100% { transform: rotate(24deg); }
+      50% { transform: rotate(-22deg); }
+    }
+    @keyframes interceptPop {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.75); }
+      20% { opacity: 1; transform: translate(-50%, -10px) scale(1.05); }
+      100% { opacity: 0; transform: translate(-50%, -44px) scale(0.95); }
+    }
+    .roam-bill {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: auto;
+      cursor: pointer;
+      user-select: none;
+      will-change: transform;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65));
+      transition: filter 0.2s ease;
+    }
+    .roam-bill:hover {
+      filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.9));
+    }
+    .roam-bill-bob {
+      animation: moneyWalkBob 0.55s ease-in-out infinite;
+    }
+    .roam-leg-l {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: legStrideLeft 0.42s ease-in-out infinite;
+    }
+    .roam-leg-r {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: legStrideRight 0.42s ease-in-out infinite;
+    }
+    .roam-pop-tag {
+      position: fixed;
+      z-index: 45;
+      pointer-events: none;
+      animation: interceptPop 1.15s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-obsidian-950 text-zinc-100 font-sans antialiased selection:bg-crimson-600 selection:text-gold-300 overflow-x-hidden">
+
+  <!-- =====================================================================
+       ROAMING RINGGIT LAYER ("DUIT JALAN-JALAN KELILING WEBSITE")
+       z-30 sits above page background/cards but below sticky navbar & modals
+       ===================================================================== -->
+  <div id="roaming-money-layer" aria-hidden="true" class="fixed inset-0 pointer-events-none z-30 overflow-hidden"></div>
+
+  <!-- =====================================================================
+       INLINE TOAST NOTIFICATION (Replaces alert() for Copy / Feedback)
+       ===================================================================== -->
+  <div id="toast-box" role="status" aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-obsidian-900 text-gold-300 border-2 border-crimson-600 px-4 py-3 shadow-[0_0_25px_rgba(220,38,38,0.45)] transition-all">
+    <div class="flex items-center gap-3">
+      <svg class="w-5 h-5 text-crimson-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span id="toast-message" class="text-xs sm:text-sm font-bold">Action completed.</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MEDIA / ARTICLE MODAL VIEWER (Lightbox for Photos, Videos & Articles)
+       ===================================================================== -->
+  <div id="content-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm p-4 sm:p-6 overflow-y-auto">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="w-full max-w-3xl rounded-2xl bg-obsidian-900 border-2 border-crimson-600 shadow-[0_0_40px_rgba(220,38,38,0.35)] overflow-hidden">
+        <!-- Modal Header -->
+        <div class="bg-obsidian-950 border-b border-crimson-600/40 px-5 py-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span id="modal-tag" class="px-2.5 py-1 rounded-lg bg-crimson-600 text-gold-200 font-mono text-[10px] font-extrabold uppercase tracking-wider shrink-0">DOSSIER</span>
+            <h3 id="modal-title" class="text-sm sm:text-base font-extrabold text-white truncate">Viewer</h3>
+          </div>
+          <button onclick="closeContentModal()" aria-label="Close modal"
+            class="p-2 rounded-xl bg-obsidian-800 hover:bg-crimson-600 text-zinc-200 hover:text-white border border-white/10 transition shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <!-- Dynamic Modal Body -->
+        <div id="modal-body" class="p-5 sm:p-7 max-h-[78vh] overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       FIERCE TOP ALERT TICKER STRIP
+       ===================================================================== -->
+  <div class="bg-crimson-600 text-obsidian-950 border-b-2 border-gold-400">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono font-extrabold uppercase tracking-wider">
+      <div class="flex items-center gap-2 text-white">
+        <span class="w-2 h-2 rounded-full bg-gold-300 animate-ping"></span>
+        <span>INVESTIGATIVE DOSSIER // SELANGOR SCAM LOSS: RM72 MILLION • RECOVERY RATE: &lt;10%</span>
+      </div>
+      <a href="#emergency" class="text-gold-200 hover:text-white underline">EMERGENCY: CALL NSRC 997 →</a>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       STICKY NAVIGATION BAR (NOIR + CRIMSON + GOLD)
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-obsidian-950/95 backdrop-blur-md border-b border-crimson-600/50 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Publication Masthead -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-crimson-600 border-2 border-gold-400 flex items-center justify-center shadow-[0_0_15px_rgba(220,38,38,0.6)] group-hover:scale-105 transition">
+          <svg class="w-5 h-5 text-gold-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0-10.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.75c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.75h-.152c-3.196 0-6.1-1.249-8.25-3.286zm0 13.036h.008v.008H12v-.008z" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="text-sm sm:text-base font-black tracking-tight text-white">JEJAK WANG <span class="text-crimson-500">LESAP</span></div>
+          <div class="text-[10px] font-mono font-bold uppercase tracking-widest text-gold-400">Special Investigation Unit</div>
+        </div>
+      </a>
+
+      <!-- Desktop Anchor Navigation -->
+      <nav class="hidden lg:flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-zinc-300">
+        <a href="#videos" class="px-3 py-2 rounded-lg hover:bg-crimson-600/20 hover:text-gold-300 transition">Videos</a>
+        <a href="#articles" class="px-3 py-2 rounded-lg hover:bg-crimson-600/20 hover:text-gold-300 transition">Articles</a>
+        <a href="#gallery" class="px-3 py-2 rounded-lg hover:bg-crimson-600/20 hover:text-gold-300 transition">Evidence</a>
+        <a href="#transfer-lab" class="px-3 py-2 rounded-lg hover:bg-crimson-600/20 hover:text-gold-300 transition">0.01s Trace</a>
+        <a href="#cases" class="px-3 py-2 rounded-lg hover:bg-crimson-600/20 hover:text-gold-300 transition">Cases</a>
+        <a href="#dataset" class="px-3 py-2 rounded-lg hover:bg-crimson-600/20 hover:text-gold-300 transition">Dataset</a>
+      </nav>
+
+      <!-- Emergency Button + Mobile Hamburger -->
+      <div class="flex items-center gap-2">
+        <!-- Toggle Button for Roaming Walking Ringgit -->
+        <button id="money-roam-btn" onclick="toggleRoamingMoney()" title="Hidup/Matikan Duit Jalan-Jalan"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-gold-300 font-mono text-[11px] font-extrabold border border-gold-400/50 transition">
+          <span id="money-roam-dot" class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+          <span id="money-roam-label">RM: ON</span>
+        </button>
+
+        <a href="#emergency"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gold-400 hover:bg-gold-300 text-obsidian-950 font-mono text-xs font-extrabold border-2 border-obsidian-950 shadow-[0_3px_0_#DC2626] active:translate-y-0.5 transition">
+          <span class="w-2 h-2 rounded-full bg-crimson-600 animate-pulse"></span>
+          NSRC 997
+        </a>
+
+        <button id="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Toggle navigation menu"
+          class="lg:hidden p-2.5 rounded-xl bg-obsidian-800 hover:bg-crimson-600 text-gold-400 hover:text-white border border-crimson-600/50 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav" class="hidden lg:hidden bg-obsidian-900 border-t border-crimson-600/40 px-4 py-3 space-y-1 text-sm font-bold text-zinc-200">
+      <a href="#videos" onclick="toggleMobileNav(false)" class="block px-3 py-2.5 rounded-xl hover:bg-crimson-600/20 hover:text-gold-300">01. Video Documentary Vault</a>
+      <a href="#articles" onclick="toggleMobileNav(false)" class="block px-3 py-2.5 rounded-xl hover:bg-crimson-600/20 hover:text-gold-300">02. Investigative Articles</a>
+      <a href="#gallery" onclick="toggleMobileNav(false)" class="block px-3 py-2.5 rounded-xl hover:bg-crimson-600/20 hover:text-gold-300">03. Photo &amp; Evidence Archive</a>
+      <a href="#transfer-lab" onclick="toggleMobileNav(false)" class="block px-3 py-2.5 rounded-xl hover:bg-crimson-600/20 hover:text-gold-300">04. Millisecond Transfer Trace</a>
+      <a href="#cases" onclick="toggleMobileNav(false)" class="block px-3 py-2.5 rounded-xl hover:bg-crimson-600/20 hover:text-gold-300">05. Victim Case Dossiers</a>
+      <a href="#institutions" onclick="toggleMobileNav(false)" class="block px-3 py-2.5 rounded-xl hover:bg-crimson-600/20 hover:text-gold-300">06. Bank &amp; PDRM Findings</a>
+      <a href="#dataset" onclick="toggleMobileNav(false)" class="block px-3 py-2.5 rounded-xl hover:bg-crimson-600/20 hover:text-gold-300">07. Open Research Dataset</a>
+      <a href="#risk-audit" onclick="toggleMobileNav(false)" class="block px-3 py-2.5 rounded-xl hover:bg-crimson-600/20 hover:text-gold-300">08. Transaction Red-Flag Audit</a>
+      <a href="#emergency" onclick="toggleMobileNav(false)" class="block px-3 py-2.5 rounded-xl bg-crimson-600 text-gold-200 font-mono text-center mt-2">EMERGENCY: NSRC 997</a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       HERO SECTION — FIERCE INVESTIGATIVE DOCUMENTARY COVER
+       ===================================================================== -->
+  <section id="top" class="relative overflow-hidden border-b-2 border-crimson-600/40 bg-gradient-to-br from-obsidian-950 via-crimson-950/35 to-obsidian-950">
+    <!-- Subtle Crimson Ambient Glow -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-crimson-600/20 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute bottom-0 -left-20 w-80 h-80 rounded-full bg-gold-400/10 blur-3xl"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-20 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Left Aggressive Editorial Headline -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-lg bg-crimson-600 text-white font-mono text-[11px] font-extrabold uppercase tracking-widest border border-gold-400/50">
+              SPECIAL INVESTIGATION
+            </span>
+            <span class="px-3 py-1 rounded-lg bg-obsidian-800 text-gold-400 font-mono text-[11px] font-bold uppercase tracking-widest border border-gold-400/30">
+              MALAYSIA • DIGITAL FRAUD
+            </span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white leading-[1.02]">
+            ONE TAP. <span class="text-crimson-500">GONE IN MILLISECONDS.</span>
+            <span class="block text-gold-400 mt-2">DO YOU GET YOUR MONEY BACK?</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-zinc-300 leading-relaxed font-medium max-w-2xl">
+            Behind Malaysia’s instant payment convenience lies a ruthless syndication of mule accounts, silent Trojan APKs, and psychological manipulation. Built on primary field interviews with <strong class="text-white">scam victims</strong>, a <strong class="text-white">banking fraud specialist</strong>, and <strong class="text-white">PDRM Commercial Crime</strong>, this dossier exposes the brutal reality of scam recovery.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#videos"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-extrabold text-sm sm:text-base uppercase tracking-wide border-2 border-gold-400 shadow-[0_4px_0_#FACC15] active:translate-y-0.5 transition">
+              <svg class="w-5 h-5 text-gold-300" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+              Watch Documentary
+            </a>
+            <a href="#articles"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-obsidian-950 font-extrabold text-sm sm:text-base uppercase tracking-wide border-2 border-obsidian-950 shadow-[0_4px_0_#DC2626] active:translate-y-0.5 transition">
+              Read Articles
+            </a>
+            <a href="#transfer-lab"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-zinc-100 font-bold text-sm uppercase tracking-wide border border-white/20 transition">
+              0.01s Trace Lab
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Classified Dossier Summary Box -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-obsidian-900 border-2 border-crimson-600 shadow-[0_8px_0_#991B1B] overflow-hidden">
+            <div class="bg-crimson-600 px-5 py-3 flex items-center justify-between">
+              <span class="font-mono text-xs font-extrabold uppercase tracking-widest text-white">CLASSIFIED BRIEF // CASE SUMMARY</span>
+              <span class="font-mono text-[11px] font-bold text-gold-200">FILE #JWL-26</span>
+            </div>
+            <div class="p-6 space-y-5">
+              <blockquote class="border-l-4 border-gold-400 pl-4 py-1 bg-obsidian-950/70 rounded-r-xl">
+                <p class="text-base font-extrabold text-white italic leading-snug">
+                  “It’s not even by second, I say by millisecond. Fund is just actually out.”
+                </p>
+                <footer class="mt-2 text-xs font-mono font-bold text-gold-400">
+                  — INTERVIEWED BANK FRAUD REPRESENTATIVE
+                </footer>
+              </blockquote>
+
+              <div class="space-y-3 text-xs sm:text-sm text-zinc-300">
+                <div class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-crimson-500 shrink-0"></span>
+                  <span><strong class="text-white">Brutal Recovery Odds:</strong> Out of RM72 million reported lost in Selangor this year, fewer than 10% were recovered.</span>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-gold-400 shrink-0"></span>
+                  <span><strong class="text-white">Weaponised Speed:</strong> Instant QR and DuitNow transfers clear across mule layers before victims realise they were deceived.</span>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-crimson-500 shrink-0"></span>
+                  <span><strong class="text-white">The Verdict:</strong> Prevention before tapping Transfer is the only reliable shield.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Column High-Impact Telemetry Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mt-12">
+        <div class="rounded-2xl bg-obsidian-900 border-2 border-crimson-600/60 p-4 sm:p-5 shadow-[0_4px_0_#7F1D1D]">
+          <div class="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider text-crimson-500">Selangor Reported Loss</div>
+          <div class="text-3xl sm:text-4xl font-black text-white mt-1 tracking-tight">RM72M</div>
+          <div class="text-xs text-zinc-400 font-medium mt-1">Commercial crime losses this year</div>
+        </div>
+
+        <div class="rounded-2xl bg-crimson-600 border-2 border-gold-400 p-4 sm:p-5 shadow-[0_4px_0_#FACC15]">
+          <div class="font-mono text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-gold-200">Recovery Rate</div>
+          <div class="text-3xl sm:text-4xl font-black text-white mt-1 tracking-tight">&lt; 10%</div>
+          <div class="text-xs text-gold-100 font-semibold mt-1">“If 10 cases, maybe 1 or 2”</div>
+        </div>
+
+        <div class="rounded-2xl bg-obsidian-900 border-2 border-gold-400/70 p-4 sm:p-5 shadow-[0_4px_0_#EAB308]">
+          <div class="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gold-400">Exit Velocity</div>
+          <div class="text-2xl sm:text-3xl font-black text-gold-300 mt-1 tracking-tight">MILLISECONDS</div>
+          <div class="text-xs text-zinc-400 font-medium mt-1">Zero cheque-clearing window</div>
+        </div>
+
+        <div class="rounded-2xl bg-obsidian-900 border-2 border-white/20 p-4 sm:p-5 shadow-[0_4px_0_#22222B]">
+          <div class="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider text-zinc-400">PDRM Daily Load</div>
+          <div class="text-3xl sm:text-4xl font-black text-white mt-1 tracking-tight">~30 / DAY</div>
+          <div class="text-xs text-zinc-400 font-medium mt-1">~20 officers on 24-hour shift</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 01: VIDEO DOCUMENTARY VAULT (#videos)
+       Refined live YouTube player (ready on first tap + Theater Mode)
+       ===================================================================== -->
+  <section id="videos" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 border-b border-white/10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
+      <div>
+        <span class="font-mono text-xs font-extrabold uppercase tracking-widest text-crimson-500">01 // Video Documentary Vault</span>
+        <h2 class="text-3xl sm:text-4xl font-black uppercase tracking-tight text-white mt-1">
+          Field Footage &amp; <span class="text-gold-400">Live Interviews</span>
+        </h2>
+        <p class="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">
+          Watch the featured investigative video directly below or open Theater Mode. Add more YouTube or MP4 clips anytime inside the <code class="text-gold-300 font-mono text-xs">VIDEOS</code> list.
+        </p>
+      </div>
+      <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-crimson-600/25 border border-crimson-500/70 font-mono text-[11px] font-bold text-gold-300 shrink-0">
+        <span class="w-2 h-2 rounded-full bg-crimson-500 animate-pulse"></span>
+        LIVE YOUTUBE PLAYER ACTIVE
+      </span>
+    </div>
+
+    <!-- Main Featured 16:9 Documentary Video Card (Direct Interactive YouTube Embed) -->
+    <div class="rounded-2xl bg-obsidian-900 border-2 border-crimson-600 shadow-[0_6px_0_#991B1B] overflow-hidden mb-6">
+      <!-- Top Cinema Header Bar -->
+      <div class="bg-obsidian-950 border-b border-crimson-600/40 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="px-2.5 py-1 rounded-md bg-crimson-600 text-white font-mono text-[10px] font-extrabold uppercase tracking-wider border border-gold-400/50 shrink-0">
+            FEATURED FILM
+          </span>
+          <h3 class="text-xs sm:text-sm font-extrabold text-white truncate">
+            Jejak Wang Lesap: Money Scam — Do You Actually Get Your Money Back?
+          </h3>
+        </div>
+        <span class="font-mono text-[11px] font-bold text-gold-400 shrink-0">HD // YOUTUBE</span>
+      </div>
+
+      <!-- Direct 16:9 Video Stage (Renders YouTube iframe immediately for 1-tap mobile & desktop playback) -->
+      <div id="featured-video-stage" class="relative aspect-video bg-black overflow-hidden">
+        <iframe
+          id="featured-yt-iframe"
+          src="https://www.youtube-nocookie.com/embed/ds4suymQrZE?rel=0&modestbranding=1&playsinline=1"
+          title="Jejak Wang Lesap — Featured Documentary Video"
+          class="w-full h-full border-0"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <!-- Cinema Control & Fallback Footer Bar -->
+      <div class="bg-obsidian-950 border-t border-crimson-600/40 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 font-mono text-[11px] font-bold text-zinc-300">
+          <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+          <span id="player-server-status">SERVER: YOUTUBE NO-COOKIE // ID: <span class="text-gold-400">ds4suymQrZE</span></span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="switchFeaturedServer()"
+            class="px-3.5 py-1.5 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 text-zinc-200 font-mono text-xs font-bold uppercase border border-white/15 transition">
+            ↻ Switch Embed
+          </button>
+          <button onclick="openVideoModal('vid-main')"
+            class="px-3.5 py-1.5 rounded-lg bg-obsidian-800 hover:bg-gold-400 text-gold-300 hover:text-obsidian-950 font-mono text-xs font-extrabold uppercase border border-gold-400/40 transition">
+            ⛶ Theater Mode
+          </button>
+          <a href="https://youtu.be/ds4suymQrZE" target="_blank" rel="noopener noreferrer"
+            class="px-3.5 py-1.5 rounded-lg bg-crimson-600 hover:bg-crimson-500 text-white font-mono text-xs font-extrabold uppercase border border-gold-400/50 transition">
+            Tonton di YouTube ↗
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-Column Secondary Interview Clip Slots (Populated via JS) -->
+    <div id="video-clips-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+  </section>
+
+  <!-- =====================================================================
+       NEW SECTION B: INVESTIGATIVE ARTICLES HUB (#articles)
+       [USER GUIDE: Paste your full Malay/English articles into the `ARTICLES`
+       array inside the <script> section below—clicking any card opens the
+       built-in Article Reader Modal!]
+       ===================================================================== -->
+  <section id="articles" class="bg-obsidian-900/75 border-b border-white/10 py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
+        <div>
+          <span class="font-mono text-xs font-extrabold uppercase tracking-widest text-gold-400">02 // Long-Form Journalism</span>
+          <h2 class="text-3xl sm:text-4xl font-black uppercase tracking-tight text-white mt-1">
+            Investigative <span class="text-crimson-500">Articles &amp; Reports</span>
+          </h2>
+          <p class="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">
+            In-depth written reports, field notes, and analytical pieces. Click any dossier card to read the full article inside the reader view.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-crimson-600/20 border border-crimson-500/50 font-mono text-[11px] font-bold text-crimson-400 shrink-0">
+          3 EDITORIAL SLOTS • READER READY
+        </span>
+      </div>
+
+      <!-- Article Cards Grid (Populated via JS) -->
+      <div id="articles-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       NEW SECTION C: PHOTO & EVIDENCE GALLERY (#gallery)
+       [USER GUIDE: Swap the image `src` URLs in `GALLERY_ITEMS` below with
+       your uploaded GitHub photo filenames e.g. 'images/interview1.jpg']
+       ===================================================================== -->
+  <section id="gallery" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 border-b border-white/10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
+      <div>
+        <span class="font-mono text-xs font-extrabold uppercase tracking-widest text-crimson-500">03 // Visual Archive</span>
+        <h2 class="text-3xl sm:text-4xl font-black uppercase tracking-tight text-white mt-1">
+          Field Photos &amp; <span class="text-gold-400">Evidence Gallery</span>
+        </h2>
+        <p class="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">
+          Dedicated space for behind-the-scenes interview photography, redacted scam chat screenshots, and visual infographics. Tap any image to inspect full-screen.
+        </p>
+      </div>
+      <!-- Gallery Filter Pills -->
+      <div id="gallery-filters" class="flex flex-wrap gap-2"></div>
+    </div>
+
+    <!-- Responsive Photo Evidence Grid (Populated via JS) -->
+    <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 4: MILLISECOND TRANSFER TRACE SIMULATOR (#transfer-lab)
+       ===================================================================== -->
+  <section id="transfer-lab" class="bg-obsidian-900/75 border-b border-white/10 py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="font-mono text-xs font-extrabold uppercase tracking-widest text-gold-400">04 // Forensic Simulation</span>
+          <h2 class="text-3xl sm:text-4xl font-black uppercase tracking-tight text-white mt-1">
+            0.01s Millisecond <span class="text-crimson-500">Money Drain</span>
+          </h2>
+          <p class="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">
+            Execute the simulation to witness how RM10,000 hops across mule layers faster than human reaction time—and why banks cannot reverse settled QR transfers like cheques.
+          </p>
+        </div>
+        <div id="sim-best-badge" class="hidden rounded-xl bg-obsidian-950 border-2 border-gold-400 px-4 py-2 text-right shrink-0">
+          <div class="font-mono text-[10px] font-bold uppercase text-gold-400">Fastest Intercept</div>
+          <div id="sim-best-ms" class="font-mono text-lg font-extrabold text-white">-- ms</div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-obsidian-950 border-2 border-crimson-600 shadow-[0_6px_0_#7F1D1D] p-5 sm:p-8 space-y-6">
+        <!-- Tactical Readout Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+          <div class="flex items-center gap-3">
+            <span id="sim-status-dot" class="w-3 h-3 rounded-full bg-gold-400"></span>
+            <span id="sim-status-text" class="text-sm sm:text-base font-bold text-zinc-100">
+              STANDBY // Ready to trace an instant RM10,000 DuitNow QR transfer.
+            </span>
+          </div>
+          <div class="font-mono text-3xl sm:text-4xl font-black text-crimson-500 tabular-nums" id="sim-ms-display">
+            0 ms
+          </div>
+        </div>
+
+        <!-- 4-Stage Pipeline -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="sim-nodes">
+          <div data-node="1" class="sim-node rounded-xl border-2 border-white/15 bg-obsidian-900 p-4 transition-all">
+            <div class="flex items-center justify-between font-mono text-[11px] font-bold text-gold-400">
+              <span>NODE 01</span>
+              <span>0 ms</span>
+            </div>
+            <div class="font-extrabold text-white mt-1.5">Victim Account</div>
+            <div class="text-xs text-zinc-400 mt-0.5">RM10,000 authorised via Instant QR</div>
+          </div>
+
+          <div data-node="2" class="sim-node rounded-xl border-2 border-white/15 bg-obsidian-900 p-4 transition-all">
+            <div class="flex items-center justify-between font-mono text-[11px] font-bold text-gold-400">
+              <span>NODE 02</span>
+              <span>180 ms</span>
+            </div>
+            <div class="font-extrabold text-white mt-1.5">Mule Account #1</div>
+            <div class="text-xs text-zinc-400 mt-0.5">Funds hit rented account instantaneously</div>
+          </div>
+
+          <div data-node="3" class="sim-node rounded-xl border-2 border-white/15 bg-obsidian-900 p-4 transition-all">
+            <div class="flex items-center justify-between font-mono text-[11px] font-bold text-gold-400">
+              <span>NODE 03</span>
+              <span>380 ms</span>
+            </div>
+            <div class="font-extrabold text-white mt-1.5">Mule Layer #2</div>
+            <div class="text-xs text-zinc-400 mt-0.5">Split &amp; commingled across victim pools</div>
+          </div>
+
+          <div data-node="4" class="sim-node rounded-xl border-2 border-white/15 bg-obsidian-900 p-4 transition-all">
+            <div class="flex items-center justify-between font-mono text-[11px] font-bold text-gold-400">
+              <span>NODE 04</span>
+              <span>680 ms</span>
+            </div>
+            <div class="font-extrabold text-white mt-1.5">Cash-Out / Crypto</div>
+            <div class="text-xs text-zinc-400 mt-0.5">Gone; bank reversal impossible</div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-3.5 rounded-full bg-obsidian-800 border border-crimson-600/50 overflow-hidden">
+          <div id="sim-progress" class="h-full bg-gradient-to-r from-gold-400 via-crimson-500 to-crimson-600 w-0"></div>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+            <button id="sim-start-btn" onclick="startTransferSim()"
+              class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-extrabold text-sm sm:text-base uppercase tracking-wide border-2 border-gold-400 shadow-[0_4px_0_#FACC15] active:translate-y-0.5 transition">
+              Initiate RM10,000 Transfer
+            </button>
+            <button id="sim-freeze-btn" onclick="triggerKillSwitch()" disabled
+              class="hidden w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-obsidian-950 font-black text-sm sm:text-base uppercase tracking-wide border-2 border-white shadow-[0_0_25px_rgba(250,204,21,0.75)] animate-pulse transition">
+              HIT BANK KILL SWITCH NOW!
+            </button>
+          </div>
+          <div class="text-xs font-mono text-zinc-400">
+            Field Reality: Most victims realise <strong class="text-gold-400">30+ minutes</strong> later.
+          </div>
+        </div>
+
+        <!-- Result Diagnostic -->
+        <div id="sim-result-panel" class="hidden rounded-xl border-2 p-4 sm:p-5">
+          <div id="sim-result-title" class="font-black text-base uppercase"></div>
+          <p id="sim-result-desc" class="text-xs sm:text-sm mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 5: VERIFIED VICTIM CASE DOSSIERS (#cases)
+       ===================================================================== -->
+  <section id="cases" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 border-b border-white/10">
+    <div class="mb-9">
+      <span class="font-mono text-xs font-extrabold uppercase tracking-widest text-crimson-500">05 // Primary Victim Testimonies</span>
+      <h2 class="text-3xl sm:text-4xl font-black uppercase tracking-tight text-white mt-1">
+        The Human Cost: <span class="text-gold-400">3 Verified Case Files</span>
+      </h2>
+      <p class="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">
+        Direct accounts from our <em>Jejak Wang Lesap</em> investigation showing how financial strain, fake Telegram social proof, and instant QR transfers trap everyday Malaysians.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Case 01 -->
+      <article class="rounded-2xl bg-obsidian-900 border-2 border-white/15 hover:border-crimson-600 transition flex flex-col justify-between overflow-hidden shadow-[0_6px_0_#22222B]">
+        <div>
+          <div class="bg-obsidian-950 border-b border-crimson-600/40 px-5 py-3 flex items-center justify-between">
+            <span class="font-mono text-xs font-extrabold text-gold-400">CASE 01 // LOAN SCAM</span>
+            <span class="font-mono text-xs font-black text-crimson-500">RM2,100</span>
+          </div>
+          <div class="p-5 sm:p-6 space-y-3.5">
+            <div>
+              <h3 class="text-xl font-black text-white">Siti Nur Aisyah Sokri, 31</h3>
+              <p class="text-xs font-mono font-semibold text-zinc-400 mt-0.5">Online Children’s Clothing Entrepreneur</p>
+            </div>
+            <p class="text-sm text-zinc-300 leading-relaxed">
+              Facing bank, supplier, and PayLater arrears, she met a claimed loan officer in person, handed over her <strong class="text-white">SSM &amp; bank statements</strong>, and paid <strong class="text-gold-300">RM2,100</strong> in staggered fees for a promised RM90,000 loan.
+            </p>
+            <blockquote class="rounded-xl bg-obsidian-950 border-l-4 border-crimson-600 p-3.5 text-xs italic text-zinc-200 leading-relaxed">
+              “At that time I was looking for a loan for my business... the officer actually came to meet me and took my details, my SSM, and my bank statements.”
+            </blockquote>
+          </div>
+        </div>
+        <div class="px-5 py-4 bg-emerald-950/60 border-t border-emerald-500/30">
+          <div class="font-mono text-[10px] font-extrabold uppercase text-emerald-400">VERIFIED OUTCOME // RARE EXCEPTION</div>
+          <p class="text-xs font-medium text-emerald-100 mt-1">
+            Recovered RM2,100 after confronting the scammer directly (while enduring severe stress with her child warded). Still reported to her bank.
+          </p>
+        </div>
+      </article>
+
+      <!-- Case 02 -->
+      <article class="rounded-2xl bg-obsidian-900 border-2 border-white/15 hover:border-gold-400 transition flex flex-col justify-between overflow-hidden shadow-[0_6px_0_#22222B]">
+        <div>
+          <div class="bg-obsidian-950 border-b border-gold-400/40 px-5 py-3 flex items-center justify-between">
+            <span class="font-mono text-xs font-extrabold text-gold-400">CASE 02 // TELEGRAM TRAP</span>
+            <span class="font-mono text-xs font-black text-crimson-500">RM1,700</span>
+          </div>
+          <div class="p-5 sm:p-6 space-y-3.5">
+            <div>
+              <h3 class="text-xl font-black text-white">Mohammad Noor Rabbani, 29</h3>
+              <p class="text-xs font-mono font-semibold text-zinc-400 mt-0.5">Facebook Marketplace → Telegram</p>
+            </div>
+            <p class="text-sm text-zinc-300 leading-relaxed">
+              Hooked by a secondhand <strong class="text-white">RM300 Apple Watch</strong> ad on Facebook Marketplace, he moved to a Telegram channel packed with fabricated buyer reviews and lost <strong class="text-gold-300">RM1,700</strong> across repeat transfers.
+            </p>
+            <div class="rounded-xl bg-obsidian-950 border border-white/10 p-3.5 text-xs text-zinc-300 space-y-1 font-mono">
+              <div><span class="text-gold-400">REALISATION:</span> ~30 mins after payment</div>
+              <div><span class="text-gold-400">REPORTED:</span> PDRM report next day</div>
+            </div>
+          </div>
+        </div>
+        <div class="px-5 py-4 bg-amber-950/60 border-t border-gold-400/30">
+          <div class="font-mono text-[10px] font-extrabold uppercase text-gold-400">VERIFIED OUTCOME // ~1 YEAR WAIT</div>
+          <p class="text-xs font-medium text-gold-100 mt-1">
+            Recovered RM1,700 only after waiting roughly <strong>one full year</strong> until authorities traced the receiving account owner.
+          </p>
+        </div>
+      </article>
+
+      <!-- Case 03 -->
+      <article class="rounded-2xl bg-obsidian-900 border-2 border-crimson-600 flex flex-col justify-between overflow-hidden shadow-[0_6px_0_#991B1B]">
+        <div>
+          <div class="bg-crimson-600 px-5 py-3 flex items-center justify-between">
+            <span class="font-mono text-xs font-extrabold text-white">CASE 03 // RESELL FRAUD</span>
+            <span class="font-mono text-xs font-black text-gold-200">RM8k–RM10k</span>
+          </div>
+          <div class="p-5 sm:p-6 space-y-3.5">
+            <div>
+              <h3 class="text-xl font-black text-white">Encik Harith</h3>
+              <p class="text-xs font-mono font-semibold text-crimson-400 mt-0.5">Streetwear Reseller (Supreme / Carhartt)</p>
+            </div>
+            <p class="text-sm text-zinc-300 leading-relaxed">
+              Sent <strong class="text-gold-300">RM8,000–RM10,000</strong> via instant QR for bulk Supreme/Carhartt restocks—and received a single Uniqlo flannel shirt. Monthly exposure reached <strong class="text-white">RM5,000–RM10,000</strong> across sellers.
+            </p>
+            <div class="rounded-xl bg-obsidian-950 border border-crimson-600/40 p-3.5 text-xs text-zinc-300 space-y-1 font-mono">
+              <div><span class="text-crimson-500">RAIL:</span> Instant QR (Maybank)</div>
+              <div><span class="text-crimson-500">IMPACT:</span> Absorbed as resell risk</div>
+            </div>
+          </div>
+        </div>
+        <div class="px-5 py-4 bg-crimson-950/90 border-t border-crimson-600">
+          <div class="font-mono text-[10px] font-extrabold uppercase text-crimson-400">VERIFIED OUTCOME // ZERO REFUND</div>
+          <p class="text-xs font-semibold text-white mt-1">
+            <strong>RM0 recovered.</strong> Maybank could not freeze or reverse an instant QR transaction unlike traditional cheque payments.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 6: INSTITUTIONAL REALITY (BANK & PDRM) + 3 PERSPECTIVES MATRIX
+       ===================================================================== -->
+  <section id="institutions" class="bg-obsidian-900/75 border-b border-white/10 py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-14">
+      <!-- Institutional Dual Panels -->
+      <div>
+        <div class="mb-9">
+          <span class="font-mono text-xs font-extrabold uppercase tracking-widest text-gold-400">06 // System Bottlenecks</span>
+          <h2 class="text-3xl sm:text-4xl font-black uppercase tracking-tight text-white mt-1">
+            Inside Banking &amp; <span class="text-crimson-500">PDRM Enforcement</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Bank Panel -->
+          <div class="rounded-2xl bg-obsidian-950 border-2 border-gold-400/70 shadow-[0_6px_0_#EAB308] overflow-hidden">
+            <div class="bg-gold-400 px-6 py-4 flex items-center justify-between text-obsidian-950">
+              <div>
+                <span class="font-mono text-[10px] font-extrabold uppercase tracking-widest">Financial Sector</span>
+                <h3 class="text-xl font-black uppercase">Bank Fraud Representative</h3>
+              </div>
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" />
+              </svg>
+            </div>
+            <div class="p-6 space-y-4 text-sm text-zinc-300">
+              <div class="rounded-xl bg-crimson-950/60 border-l-4 border-crimson-500 p-4">
+                <div class="font-mono text-[10px] font-extrabold uppercase text-crimson-400 mb-1">Refund Reality</div>
+                <p class="font-bold italic text-white">“Very, very unlikely. If 10, maybe one or two, that’s all.”</p>
+                <p class="text-xs text-zinc-300 mt-1.5">Immediate withdrawals, multi-hop mule layering, and commingled balances prevent unilateral reversals.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-obsidian-900 border border-white/10">
+                <div class="font-bold text-gold-300">Silent Trojan .APK Intrusion</div>
+                <p class="text-xs text-zinc-400 mt-1 leading-relaxed">“When you click open, you won't see anything... It will sit quietly in your phone.” Harvests logins and OTPs silently.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-obsidian-900 border border-white/10">
+                <div class="font-bold text-gold-300">Mule Account Fraud Portal Blacklist</div>
+                <p class="text-xs text-zinc-400 mt-1 leading-relaxed">“Once your name is already in that fraud portal... they [banks] may not want you as a customer because you already have a negative record.”</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-obsidian-900 border border-white/10">
+                <div class="font-bold text-gold-300">Pre-Scam Prevention Mandate</div>
+                <p class="text-xs text-zinc-400 mt-1 leading-relaxed">“Our aim is not post... we try to do pre. Without them clicking the link, the scammer will not be successful.”</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PDRM Panel -->
+          <div class="rounded-2xl bg-obsidian-950 border-2 border-crimson-600 shadow-[0_6px_0_#991B1B] overflow-hidden">
+            <div class="bg-crimson-600 px-6 py-4 flex items-center justify-between text-white">
+              <div>
+                <span class="font-mono text-[10px] font-extrabold uppercase tracking-widest text-gold-200">Law Enforcement</span>
+                <h3 class="text-xl font-black uppercase">PDRM Commercial Crime</h3>
+              </div>
+              <svg class="w-7 h-7 text-gold-300" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971z" />
+              </svg>
+            </div>
+            <div class="p-6 space-y-4 text-sm text-zinc-300">
+              <div class="rounded-xl bg-obsidian-900 border border-crimson-600/50 p-4">
+                <div class="flex items-center justify-between font-mono text-xs font-extrabold text-gold-400 mb-2">
+                  <span>SELANGOR LOSS: RM72M</span>
+                  <span class="text-crimson-400">&lt;10% RECOVERED</span>
+                </div>
+                <div class="w-full h-5 rounded-lg bg-obsidian-950 border border-white/15 overflow-hidden flex font-mono text-[10px] font-extrabold">
+                  <div class="bg-gold-400 text-obsidian-950 flex items-center justify-center" style="width:10%">&lt;10%</div>
+                  <div class="bg-crimson-600 text-white flex items-center justify-center" style="width:90%">90%+ UNRECOVERED</div>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-obsidian-900 border border-white/10">
+                <div class="font-bold text-white">Extreme Daily Investigation Load</div>
+                <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Commercial Crime handles <strong class="text-gold-300">~30 reports/day</strong> with roughly <strong class="text-gold-300">~20 investigating officers</strong> on a 24-hour shift rotation.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-obsidian-900 border border-white/10">
+                <div class="font-bold text-white">CCIS Tracing &amp; MCMC Takedowns</div>
+                <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Reports feed into <strong class="text-white">CCIS</strong> for <strong class="text-white">Bukit Aman</strong> monitoring to freeze leftover mule funds. Fraudulent Facebook &amp; social ads are referred to <strong class="text-white">MCMC</strong>.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-obsidian-900 border border-white/10">
+                <div class="font-bold text-white">E-Wallets vs. Crypto Darkness</div>
+                <p class="text-xs text-zinc-400 mt-1 leading-relaxed">E-wallets preserve traceable receipts, whereas funds routed into <strong class="text-crimson-400">cryptocurrency wallets</strong> are far harder to trace. Always check <strong class="text-gold-300">Semak Mule</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 8-Theme Three Perspectives Matrix -->
+      <div id="perspectives" class="pt-4">
+        <div class="mb-6">
+          <span class="font-mono text-xs font-extrabold uppercase tracking-widest text-crimson-500">Comparative Matrix</span>
+          <h3 class="text-2xl sm:text-3xl font-black uppercase text-white mt-1">Three Perspectives. One Problem.</h3>
+        </div>
+        <div id="theme-buttons" class="flex flex-wrap gap-2 mb-6"></div>
+        <div id="theme-matrix-output" class="space-y-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 7: SEARCHABLE OPEN RESEARCH DATASET (#dataset)
+       ===================================================================== -->
+  <section id="dataset" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 border-b border-white/10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="font-mono text-xs font-extrabold uppercase tracking-widest text-crimson-500">07 // Open Evidence Base</span>
+        <h2 class="text-3xl sm:text-4xl font-black uppercase tracking-tight text-white mt-1">
+          Verified Research <span class="text-gold-400">Dataset</span>
+        </h2>
+        <p class="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">
+          Search, filter, or export structured findings compiled from our Selangor &amp; Malaysian scam interviews.
+        </p>
+      </div>
+      <button onclick="copyResearchSummary()"
+        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-obsidian-950 font-extrabold text-xs sm:text-sm uppercase border-2 border-obsidian-950 shadow-[0_3px_0_#DC2626] active:translate-y-0.5 transition shrink-0">
+        Copy Summary to Clipboard
+      </button>
+    </div>
+
+    <!-- Filter Chips & Search -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+      <div id="dataset-filter-bar" class="flex flex-wrap gap-2"></div>
+      <div class="relative w-full md:w-72">
+        <input id="dataset-search-input" type="text" oninput="handleDatasetSearch(this.value)"
+          placeholder="Search (e.g. Mule, RM72, APK)..."
+          class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-obsidian-900 border-2 border-white/15 focus:border-crimson-500 focus:outline-none text-xs sm:text-sm font-medium text-white placeholder:text-zinc-500" />
+        <svg class="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+        </svg>
+      </div>
+    </div>
+
+    <div id="dataset-records" class="space-y-3.5"></div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 8: TRANSACTION RED-FLAG DIAGNOSTIC (#risk-audit)
+       ===================================================================== -->
+  <section id="risk-audit" class="bg-obsidian-900/75 border-b border-white/10 py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="font-mono text-xs font-extrabold uppercase tracking-widest text-gold-400">08 // Pre-Transfer Firewall</span>
+          <h2 class="text-3xl sm:text-4xl font-black uppercase tracking-tight text-white">
+            Scam Threat <span class="text-crimson-500">Diagnostic</span>
+          </h2>
+          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+            Before approving an unfamiliar instant transfer, check every indicator present in the offer, call, or chat.
+          </p>
+
+          <div id="audit-score-card" class="rounded-2xl bg-obsidian-950 border-2 border-gold-400 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold uppercase text-gold-400">Threat Level</span>
+              <span id="audit-count-badge" class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-gold-400 text-obsidian-950">0 / 6 FLAGS</span>
+            </div>
+            <div id="audit-verdict-title" class="text-2xl font-black text-white uppercase">LOW DETECTED RISK</div>
+            <p id="audit-verdict-text" class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              No red flags selected yet. Still verify any unfamiliar recipient bank account via PDRM’s Semak Mule portal first.
+            </p>
+            <button onclick="resetRiskAudit()" class="text-xs font-mono font-bold text-gold-400 underline hover:text-white pt-1">
+              Reset Diagnostic
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-2.5" id="audit-checklist"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 9: EMERGENCY NSRC 997 ACTION PROTOCOL (#emergency)
+       ===================================================================== -->
+  <section id="emergency" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+    <div class="rounded-3xl bg-crimson-600 border-2 border-gold-400 shadow-[0_8px_0_#FACC15] p-6 sm:p-10 text-white">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/25">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-block px-3 py-1 rounded-lg bg-obsidian-950 text-gold-400 font-mono text-xs font-extrabold uppercase tracking-wider">
+            09 // EMERGENCY RESPONSE PROTOCOL
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black uppercase tracking-tight">
+            MONEY ALREADY SENT? ACT IN MINUTES.
+          </h2>
+          <p class="text-sm sm:text-base text-gold-100">
+            Recovery is never guaranteed once funds exit in milliseconds, but rapid reporting gives authorities the only window to freeze leftover balances and flag mule networks.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-obsidian-950 text-gold-400 border-2 border-gold-400 px-8 py-5 text-center shrink-0 shadow-[0_5px_0_#450A0A]">
+          <div class="font-mono text-[10px] font-extrabold uppercase tracking-widest text-white">National Scam Response</div>
+          <div class="text-5xl font-black tracking-tight mt-0.5 text-gold-400">997</div>
+          <div class="text-[11px] font-mono font-bold text-crimson-400 mt-1">NSRC MALAYSIA</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
+        <div class="rounded-2xl bg-obsidian-950/80 border border-gold-400/40 p-5">
+          <div class="font-mono text-xs font-extrabold text-gold-400 mb-1">01 // IMMEDIATE</div>
+          <h3 class="text-lg font-black text-white uppercase">Hit Bank Kill Switch</h3>
+          <p class="text-xs sm:text-sm text-zinc-300 mt-1.5 leading-relaxed">
+            Freeze outgoing access inside your banking app immediately—especially if you installed an unknown .APK file or clicked a phishing link.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-obsidian-950/80 border border-gold-400/40 p-5">
+          <div class="font-mono text-xs font-extrabold text-gold-400 mb-1">02 // GOLDEN WINDOW</div>
+          <h3 class="text-lg font-black text-white uppercase">Dial NSRC 997 &amp; Bank</h3>
+          <p class="text-xs sm:text-sm text-zinc-300 mt-1.5 leading-relaxed">
+            Provide exact timestamps, mule account numbers, and transfer amounts so inter-bank tracing and fraud-portal flagging start immediately.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-obsidian-950/80 border border-gold-400/40 p-5">
+          <div class="font-mono text-xs font-extrabold text-gold-400 mb-1">03 // ENFORCEMENT</div>
+          <h3 class="text-lg font-black text-white uppercase">File PDRM Report</h3>
+          <p class="text-xs sm:text-sm text-zinc-300 mt-1.5 leading-relaxed">
+            Bring all receipts and chat evidence to lodge a formal report so PDRM logs the case into CCIS (Bukit Aman) and submits MCMC takedowns.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="bg-obsidian-900 border-t-2 border-crimson-600/50 text-zinc-400">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
+      <div class="space-y-1">
+        <div class="font-black text-white text-sm tracking-tight uppercase">JEJAK WANG <span class="text-crimson-500">LESAP</span> — Money Scam: Do You Get Your Money Back?</div>
+        <p>Malaysian Online Scam Investigative Research Portal • Videos, Articles, Visual Evidence &amp; Open Data.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 font-mono text-[11px]">
+        <a href="#top" class="hover:text-gold-400 transition">TOP ↑</a>
+        <a href="#videos" class="hover:text-gold-400 transition">VIDEOS</a>
+        <a href="#articles" class="hover:text-gold-400 transition">ARTICLES</a>
+        <a href="#gallery" class="hover:text-gold-400 transition">GALLERY</a>
+        <a href="#emergency" class="text-crimson-400 font-bold hover:underline">NSRC 997</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       INTERACTIVE DATA & CONTENT MANAGEMENT SCRIPT
+       [EASY EDIT ZONE: Update VIDEOS, ARTICLES, and GALLERY_ITEMS below
+       whenever your real photos, videos, and articles are ready!]
+       ===================================================================== -->
+  <script>
+    /* ---------------------------------------------------------------------
+       1. EASY-EDIT MEDIA & ARTICLE SLOTS (UPDATE HERE LATER!)
+       --------------------------------------------------------------------- */
+
+    // VIDEO VAULT ITEMS — Replace `embedUrl` with a YouTube embed link e.g.
+    // "https://www.youtube.com/embed/YOUR_VIDEO_ID" or a local .mp4 file path!
+    const VIDEOS = [
+      {
+        id: 'vid-main',
+        badge: 'FULL DOCUMENTARY',
+        duration: 'YOUTUBE HD',
+        title: 'Jejak Wang Lesap: Do You Actually Get Your Money Back?',
+        subtitle: 'Flagship investigative documentary video embedded directly from YouTube for live testing.',
+        thumb: 'https://img.youtube.com/vi/ds4suymQrZE/hqdefault.jpg',
+        embedUrl: 'https://www.youtube.com/embed/ds4suymQrZE?rel=0',
+        youtubeUrl: 'https://youtu.be/ds4suymQrZE',
+        notes: 'Live YouTube test video loaded (ID: ds4suymQrZE).'
+      },
+      {
+        id: 'vid-victim',
+        badge: 'VICTIM INTERVIEW',
+        duration: '04:15',
+        title: 'Victim Testimony: From Hesitation to Instant Loss',
+        subtitle: 'Raw sit-down interviews recounting fake Telegram reviews, business loan traps, and streetwear restock fraud.',
+        thumb: 'https://placehold.co/640x360/16161C/DC2626?text=VIDEO+SLOT+01:+VICTIM+INTERVIEW',
+        embedUrl: '', // <-- PASTE VIDEO URL HERE
+        notes: 'Slot reserved for your victim interview clip (Siti Nur Aisyah / Rabbani / Encik Harith).'
+      },
+      {
+        id: 'vid-bank',
+        badge: 'BANKING INSIGHT',
+        duration: '03:50',
+        title: 'Inside the Bank: Millisecond Transfers & Trojan APKs',
+        subtitle: 'Bank Fraud Representative explains why settled instant transfers rarely return and how silent APKs work.',
+        thumb: 'https://placehold.co/640x360/16161C/FACC15?text=VIDEO+SLOT+02:+BANK+OFFICER',
+        embedUrl: '', // <-- PASTE VIDEO URL HERE
+        notes: 'Slot reserved for your Banking Fraud Representative interview clip.'
+      },
+      {
+        id: 'vid-pdrm',
+        badge: 'PDRM BRIEFING',
+        duration: '05:05',
+        title: 'PDRM Commercial Crime: Tracing RM72M in Selangor',
+        subtitle: 'How ~20 officers handle ~30 daily reports, CCIS tracking, MCMC takedowns, and Semak Mule checks.',
+        thumb: 'https://placehold.co/640x360/16161C/FFFFFF?text=VIDEO+SLOT+03:+PDRM+BRIEFING',
+        embedUrl: '', // <-- PASTE VIDEO URL HERE
+        notes: 'Slot reserved for your PDRM Commercial Crime interview clip.'
+      }
+    ];
+
+    // INVESTIGATIVE ARTICLES — Replace `paragraphs` with your full written articles!
+    const ARTICLES = [
+      {
+        id: 'art-01',
+        featured: true,
+        tag: 'COVER INVESTIGATION',
+        date: 'SPECIAL REPORT • 6 MIN READ',
+        author: 'Jejak Wang Lesap Research Desk',
+        title: 'One Tap, Gone in Milliseconds: Why Fewer Than 10% of Scam Victims Ever Recover Their Money',
+        excerpt: 'From RM300 Apple Watch listings on Facebook Marketplace to RM10,000 streetwear orders—how instant payment infrastructure outruns human hesitation and bank freezes.',
+        cover: 'https://placehold.co/960x540/0E0E12/DC2626?text=FEATURED+ARTICLE+COVER+PHOTO',
+        paragraphs: [
+          'In Malaysia’s hyper-connected digital economy, moving RM10,000 takes less time than blinking. While instant QR and DuitNow transfers transformed everyday commerce, our field investigation across Selangor reveals a grim flip side: the exact same speed now serves as a getaway vehicle for organised scam syndicates.',
+          '“It’s not even by second, I say by millisecond. Fund is just actually out,” an interviewed Malaysian Bank Fraud Representative told our team. Unlike legacy cheques that sit in multi-day clearing queues, real-time transfers land immediately in rented mule accounts, where automated splits scatter balances before victims even suspect foul play.',
+          'Data shared by PDRM Commercial Crime underscores the scale of the crisis: out of RM72 million in reported scam losses in Selangor this year alone, fewer than 10% have been recovered. With roughly 20 officers juggling around 30 new reports every day on 24-hour rotations, enforcement teams face an uphill race against time.',
+          '[RUANG ARTIKEL PENUH — Awak boleh terus ganti perenggan ini dengan teks artikel penuh kajian awak dalam Bahasa Melayu atau English di dalam pembolehubah ARTICLES!]'
+        ]
+      },
+      {
+        id: 'art-02',
+        featured: false,
+        tag: 'FIELD ANALYSIS',
+        date: 'ANALYSIS • 4 MIN READ',
+        author: 'Editorial Team',
+        title: 'Fake Reviews, Real Tears: Inside the Telegram & Loan-Fee Manipulation Playbook',
+        excerpt: 'Why ordinary entrepreneurs and careful online shoppers still get hooked when financial pressure collides with engineered social proof.',
+        cover: 'https://placehold.co/640x360/16161C/FACC15?text=ARTICLE+02+PHOTO+SLOT',
+        paragraphs: [
+          'Scams rarely succeed through technical hacking alone—they succeed through emotion. Whether facing business arrears like Siti Nur Aisyah Sokri or chasing a convincing RM300 gadget deal backed by hundreds of fake Telegram reviews like Mohammad Noor Rabbani, victims are deliberately pushed off protected platforms.',
+          'Once a buyer leaves an official escrow platform or hands over sensitive business documents like SSM certificates and bank statements, leverage shifts entirely to the syndicate.',
+          '[RUANG ARTIKEL 02 — Gantikan teks ini dengan artikel kedua awak bila dah siap nanti!]'
+        ]
+      },
+      {
+        id: 'art-03',
+        featured: false,
+        tag: 'DIGITAL FORENSICS',
+        date: 'EXPLAINER • 5 MIN READ',
+        author: 'Editorial Team',
+        title: 'Silent .APK Trojans & The Money Mule Blacklist That Follows You for Years',
+        excerpt: 'What really happens after you tap an unknown Android link—and why renting out your bank account for RM500/week destroys your banking future.',
+        cover: 'https://placehold.co/640x360/16161C/EF4444?text=ARTICLE+03+PHOTO+SLOT',
+        paragraphs: [
+          'Many victims believe they would notice if their phone were hacked. Yet banking fraud specialists warn that modern Trojan .APK files are engineered for total silence: once installed from a WhatsApp or SMS link, nothing visibly opens—while the malware quietly intercepts OTPs and mirrors banking sessions.',
+          'Equally devastating is the rise of youth money mules. Lending an unused bank account to syndicates places the holder’s name directly onto the banking fraud portal, creating a permanent negative record across financial institutions alongside criminal liability.',
+          '[RUANG ARTIKEL 03 — Gantikan teks ini dengan artikel ketiga awak bila dah siap nanti!]'
+        ]
+      }
+    ];
+
+    // PHOTO & EVIDENCE GALLERY — Replace `src` with your real image paths (e.g. 'photos/interview-1.jpg')!
+    const GALLERY_ITEMS = [
+      {
+        id: 'gal-01',
+        category: 'INTERVIEW',
+        tag: 'FIELD INTERVIEW',
+        title: 'Victim Interview Session',
+        caption: 'Behind-the-scenes documentation during field interview recording. Replace with your actual interview photo.',
+        src: 'https://placehold.co/800x600/16161C/FACC15?text=PHOTO+01:+INTERVIEW+SESSION'
+      },
+      {
+        id: 'gal-02',
+        category: 'EVIDENCE',
+        tag: 'CHAT EVIDENCE',
+        title: 'Redacted Scam Chat & Fake Reviews',
+        caption: 'Visual evidence of Telegram / WhatsApp persuasion tactics and fake buyer reviews (identities censored).',
+        src: 'https://placehold.co/800x600/16161C/DC2626?text=PHOTO+02:+SCAM+CHAT+EVIDENCE'
+      },
+      {
+        id: 'gal-03',
+        category: 'EVIDENCE',
+        tag: 'TRANSACTION PROOF',
+        title: 'Instant QR Receipt vs. Parcel Bait',
+        caption: 'Documentation comparing instant transfer receipts against fraudulent delivered parcels.',
+        src: 'https://placehold.co/800x600/16161C/EF4444?text=PHOTO+03:+RECEIPT+EVIDENCE'
+      },
+      {
+        id: 'gal-04',
+        category: 'INTERVIEW',
+        tag: 'INSTITUTIONAL',
+        title: 'Banking & PDRM Consultation',
+        caption: 'Field documentation from institutional research sessions with fraud and enforcement specialists.',
+        src: 'https://placehold.co/800x600/16161C/FDE047?text=PHOTO+04:+BANK+%26+PDRM+SESSION'
+      },
+      {
+        id: 'gal-05',
+        category: 'INFOGRAPHIC',
+        tag: 'DATA VISUAL',
+        title: 'RM72M Selangor Scam Breakdown',
+        caption: 'Space reserved for your custom campaign poster or data infographic visual.',
+        src: 'https://placehold.co/800x600/0E0E12/FACC15?text=PHOTO+05:+INFOGRAPHIC+POSTER'
+      },
+      {
+        id: 'gal-06',
+        category: 'INFOGRAPHIC',
+        tag: 'AWARENESS POSTER',
+        title: 'NSRC 997 & Semak Mule Shield',
+        caption: 'Space reserved for your public awareness graphic or team production photo.',
+        src: 'https://placehold.co/800x600/0E0E12/DC2626?text=PHOTO+06:+CAMPAIGN+VISUAL'
+      }
+    ];
+
+    /* ---------------------------------------------------------------------
+       2. VERIFIED RESEARCH DATA CONSTANTS
+       --------------------------------------------------------------------- */
+    const PERSPECTIVE_THEMES = [
+      {
+        id: 'awareness',
+        label: '1. Awareness',
+        victim: 'Victims initially felt hesitation (“too good to be true”), but arrears, persuasive impersonators, or fabricated Telegram reviews tipped doubt into belief.',
+        bank: 'Stresses recognising “too good to be true” pitches and silent Trojan .APK traps before any link is tapped.',
+        police: 'Urges public vigilance against spoofed links, credential sharing, and screening accounts via Semak Mule first.',
+        synthesis: 'All three perspectives agree: awareness BEFORE tapping Transfer is the decisive line of defence.'
+      },
+      {
+        id: 'prevention',
+        label: '2. Prevention',
+        victim: 'Red flags were often recognised only after staggered fees, repeat transfers, or opening bogus parcels.',
+        bank: 'Prioritises pre-scam prevention (“Without them clicking the link, the scammer will not be successful”) alongside banking Kill Switches.',
+        police: 'Promotes Semak Mule screening and refers fraudulent social media / Facebook ad accounts to MCMC.',
+        synthesis: 'Systemic Gap: Real-time transfers execute faster than human second-guessing.'
+      },
+      {
+        id: 'losses',
+        label: '3. Losses & Refunds',
+        victim: 'Siti recovered RM2,100 via direct confrontation; Rabbani waited ~1 year for RM1,700; Encik Harith lost RM5k–RM10k/month with RM0 refund.',
+        bank: 'Rates full refunds as “very, very unlikely—if 10, maybe one or two” due to millisecond settlement and cash-outs.',
+        police: 'Reports under 10% recovery rate—including fewer than 10% of RM72 million lost in Selangor this year.',
+        synthesis: 'Hard Reality: Full recovery is a rare statistical exception, never a guarantee.'
+      },
+      {
+        id: 'reporting',
+        label: '4. Reporting',
+        victim: 'Harith alerted Maybank; Rabbani lodged a PDRM report next day; Siti reported to her bank even after confronting the scammer.',
+        bank: 'Directs victims to trigger Kill Switches and call NSRC 997 immediately to block remaining mule funds.',
+        police: 'Logs reports into CCIS for Bukit Aman monitoring to freeze unwithdrawn balances.',
+        synthesis: 'Minutes matter—rapid reporting creates the only realistic shot at freezing leftover balances.'
+      },
+      {
+        id: 'support',
+        label: '5. Victim Impact',
+        victim: 'Severe emotional toll: Siti borrowed money while her child was warded; Harith felt frustration before treating losses as resell risk.',
+        bank: 'Guides customers post-incident while clarifying why instant QR transfers cannot be halted like cheques.',
+        police: 'Handles ~30 daily reports while navigating mandatory court and SOP timelines for returning frozen funds.',
+        synthesis: 'Clearer public expectations on recovery odds and streamlined victim guidance are urgently needed.'
+      },
+      {
+        id: 'investigation',
+        label: '6. Investigation',
+        victim: 'Multi-month uncertainty (up to ~1 year for Rabbani) waiting for account tracing outcomes.',
+        bank: 'Mule layering, instant withdrawals, and commingled balances across multiple victims block clean recovery.',
+        police: '~20 investigators on 24h shifts handle ~30 cases/day; e-wallets leave receipts, but crypto wallets resist tracing.',
+        synthesis: 'Bottleneck: High caseloads combined with millisecond layering and cross-platform anonymity.'
+      },
+      {
+        id: 'education',
+        label: '7. Education',
+        victim: 'Shows anyone—entrepreneurs, resellers, or everyday shoppers—is vulnerable when stressed or busy.',
+        bank: 'Educates users on Kill Switches, Trojan APKs, and permanent negative records in the fraud portal for mules.',
+        police: 'Encourages routine Semak Mule checks and scepticism toward unverified social media promotions.',
+        synthesis: 'Turning raw investigative data into everyday pre-transfer habits bridges the awareness gap.'
+      },
+      {
+        id: 'responsibility',
+        label: '8. Shared Role',
+        victim: 'Verify independently, avoid rushed off-platform transfers, protect OTPs, and call NSRC 997 immediately.',
+        bank: 'Maintain fraud monitoring, Kill Switches, fraud-portal flagging, and pre-scam customer education.',
+        police: 'Trace mule networks via CCIS/Bukit Aman, enforce commercial crime laws, and push MCMC takedowns.',
+        synthesis: 'Defeating online scams demands coordinated vigilance across citizens, banks, and law enforcement.'
+      }
+    ];
+
+    const RESEARCH_DATASET = [
+      { id: 'DS-01', category: 'VICTIM', title: 'Siti Nur Aisyah Sokri (31) — Business Loan Scam', channel: 'In-Person + Messaging', loss: 'RM2,100 staggered fees (RM90k loan bait)', refundStatus: 'Full Refund (Rare — confronted scammer)', keyFactor: 'Facing bank, supplier & PayLater arrears; handed over SSM & bank statements.' },
+      { id: 'DS-02', category: 'VICTIM', title: 'Mohammad Noor Rabbani (29) — Marketplace / Telegram', channel: 'FB Marketplace → Telegram', loss: 'RM1,700 repeat transfers (RM300 Watch bait)', refundStatus: 'Full Refund after ~1 Year', keyFactor: 'Trusted fabricated Telegram reviews; realised ~30 mins later; reported to PDRM next day.' },
+      { id: 'DS-03', category: 'VICTIM', title: 'Encik Harith — Streetwear Resell Restock Scam', channel: 'Online Sellers + Instant QR', loss: 'RM8k–RM10k order (RM5k–RM10k/month)', refundStatus: 'No Refund (RM0)', keyFactor: 'Received 1 Uniqlo flannel shirt instead of Supreme/Carhartt; Maybank could not reverse instant QR.' },
+      { id: 'DS-04', category: 'BANK', title: 'Millisecond Settlement & Recovery Odds', channel: 'DuitNow QR / Instant Transfers', loss: 'Funds exit “by millisecond”', refundStatus: 'Very Unlikely (“1 or 2 out of 10”)', keyFactor: 'Immediate cash-outs, mule layering, commingled balances, and court SOP delays.' },
+      { id: 'DS-05', category: 'BANK', title: 'Trojan .APK Malware & Fraud Portal Blacklist', channel: 'Malicious Links / APK / Mules', loss: 'Silent phone compromise / blacklist', refundStatus: 'Pre-Scam Prevention Priority', keyFactor: 'Trojans sit quietly once clicked; mule names carry a negative record on the banking fraud portal.' },
+      { id: 'DS-06', category: 'POLICE', title: 'Selangor Scam Loss & Recovery Benchmark', channel: 'PDRM Commercial Crime', loss: 'RM72,000,000 reported (this year)', refundStatus: 'Under 10% Recovered', keyFactor: 'Only leftover unwithdrawn balances can be frozen via CCIS & Bukit Aman monitoring.' },
+      { id: 'DS-07', category: 'POLICE', title: 'Enforcement Caseload & Crypto Tracing Limits', channel: 'PDRM + MCMC Referrals', loss: '~30 reports/day (~20 officers, 24h)', refundStatus: 'E-wallets leave receipts; Crypto harder', keyFactor: 'Facebook/social ad scams referred to MCMC; public urged to verify on Semak Mule.' }
+    ];
+
+    const AUDIT_FLAGS = [
+      { id: 'f1', title: 'Off-Platform Payment Pressure', desc: 'Seller pushes you off a protected marketplace to Telegram/WhatsApp for direct instant QR transfer.' },
+      { id: 'f2', title: 'Too-Good-To-Be-True Offer', desc: 'Guaranteed zero-risk profits or prices suspiciously far below Malaysian market rates.' },
+      { id: 'f3', title: 'Fear, Arrest Threats, or Secrecy', desc: 'Caller claims to be PDRM/bank security, demands instant action, and orders you not to tell anyone.' },
+      { id: 'f4', title: 'Unknown .APK File or Unofficial Link', desc: 'SMS or chat pushes an Android .APK download or weird domain (.xyz / .top) to unlock an account.' },
+      { id: 'f5', title: 'OTP / TAC or Staggered Upfront Fees', desc: 'Requests your 6-digit OTP/TAC code, password, or repeated “processing fees” before a loan/job payout.' },
+      { id: 'f6', title: 'Unfamiliar Personal Account / Mule Pitch', desc: 'Asked to transfer into a random personal account—or paid to “rent” your own bank account.' }
+    ];
+
+    /* ---------------------------------------------------------------------
+       3. STATE & MODAL / TOAST UTILITIES
+       --------------------------------------------------------------------- */
+    let activeGalleryFilter = 'ALL';
+    let activeThemeId = 'awareness';
+    let datasetCategory = 'ALL';
+    let datasetQuery = '';
+    const checkedAuditFlags = new Set();
+
+    let toastTimer = null;
+    function showToast(msg) {
+      try {
+        const box = document.getElementById('toast-box');
+        const txt = document.getElementById('toast-message');
+        if (!box || !txt) return;
+        txt.textContent = msg;
+        box.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+      } catch (e) {}
+    }
+
+    function toggleMobileNav(force) {
+      const nav = document.getElementById('mobile-nav');
+      if (!nav) return;
+      if (typeof force === 'boolean') nav.classList.toggle('hidden', !force);
+      else nav.classList.toggle('hidden');
+    }
+
+    function openContentModal(tag, title, bodyHtml) {
+      const modal = document.getElementById('content-modal');
+      if (!modal) return;
+      document.getElementById('modal-tag').textContent = tag;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeContentModal() {
+      const modal = document.getElementById('content-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      document.getElementById('modal-body').innerHTML = '';
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // Allow closing modal by clicking dark backdrop or pressing Escape
+    document.getElementById('content-modal')?.addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'content-modal') closeContentModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeContentModal();
+    });
+
+    /* ---------------------------------------------------------------------
+       4. VIDEO VAULT, ARTICLES & PHOTO GALLERY RENDERERS
+       --------------------------------------------------------------------- */
+    let useNoCookieEmbed = true;
+
+    // Switches between youtube-nocookie.com and standard youtube.com if blocked by browser/network
+    function switchFeaturedServer() {
+      const iframe = document.getElementById('featured-yt-iframe');
+      const status = document.getElementById('player-server-status');
+      if (!iframe) return;
+      useNoCookieEmbed = !useNoCookieEmbed;
+      const host = useNoCookieEmbed ? 'https://www.youtube-nocookie.com' : 'https://www.youtube.com';
+      iframe.src = `${host}/embed/ds4suymQrZE?rel=0&modestbranding=1&playsinline=1`;
+      if (status) {
+        status.innerHTML = `SERVER: ${useNoCookieEmbed ? 'YOUTUBE NO-COOKIE' : 'YOUTUBE STANDARD'} // ID: <span class="text-gold-400">ds4suymQrZE</span>`;
+      }
+      showToast(`Pelayan video ditukar ke ${useNoCookieEmbed ? 'YouTube No-Cookie' : 'YouTube Standard'}.`);
+    }
+
+    function renderVideoClips() {
+      const grid = document.getElementById('video-clips-grid');
+      if (!grid) return;
+      const secondaryVideos = VIDEOS.slice(1);
+      grid.innerHTML = secondaryVideos.map(v => `
+        <article onclick="openVideoModal('${v.id}')"
+          class="group cursor-pointer rounded-2xl bg-obsidian-900 border-2 border-white/15 hover:border-crimson-600 transition overflow-hidden shadow-[0_5px_0_#22222B] flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-video bg-obsidian-950 overflow-hidden">
+              <img src="${v.thumb}" onerror="this.src='https://placehold.co/640x360/16161C/DC2626?text=VIDEO+SLOT'"
+                alt="${v.title}" class="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-65 transition duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md bg-obsidian-950/90 text-gold-400 font-mono text-[10px] font-extrabold uppercase border border-gold-400/40">${v.badge}</span>
+              <span class="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-crimson-600 text-white font-mono text-[10px] font-bold">${v.duration}</span>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="w-12 h-12 rounded-full bg-crimson-600/90 group-hover:bg-gold-400 border-2 border-gold-300 flex items-center justify-center shadow-lg transition group-hover:scale-110">
+                  <svg class="w-5 h-5 text-white group-hover:text-obsidian-950 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                </div>
+              </div>
+            </div>
+            <div class="p-4 space-y-1.5">
+              <h3 class="font-extrabold text-white text-sm sm:text-base leading-snug group-hover:text-gold-300 transition">${v.title}</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed">${v.subtitle}</p>
+            </div>
+          </div>
+          <div class="px-4 pb-4 pt-2 border-t border-white/10 flex items-center justify-between font-mono text-[11px] font-bold text-crimson-400 group-hover:text-gold-400 transition">
+            <span>${v.embedUrl ? 'PLAY CLIP ▶' : 'SLOT READY // ADD URL'}</span>
+            <span>OPEN ↗</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openVideoModal(videoId) {
+      const v = VIDEOS.find(item => item.id === videoId);
+      if (!v) return;
+      let playerHtml = '';
+      if (v.embedUrl && v.embedUrl.endsWith('.mp4')) {
+        playerHtml = `<video controls autoplay playsinline class="w-full aspect-video rounded-xl bg-black border border-white/15"><source src="${v.embedUrl}" type="video/mp4"></video>`;
+      } else if (v.embedUrl) {
+        const cleanBase = v.embedUrl.replace('www.youtube.com', useNoCookieEmbed ? 'www.youtube-nocookie.com' : 'www.youtube.com');
+        const modalSrc = cleanBase.includes('?')
+          ? `${cleanBase}&playsinline=1&modestbranding=1`
+          : `${cleanBase}?rel=0&playsinline=1&modestbranding=1`;
+        playerHtml = `
+          <iframe
+            src="${modalSrc}"
+            title="${v.title}"
+            class="w-full aspect-video rounded-xl border border-crimson-600/60 bg-black"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        `;
+      } else {
+        playerHtml = `
+          <div class="aspect-video rounded-xl bg-obsidian-950 border-2 border-dashed border-crimson-600/70 flex flex-col items-center justify-center p-6 text-center space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-crimson-600/20 border border-crimson-500 flex items-center justify-center text-crimson-500">
+              <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+            </div>
+            <div class="font-mono text-xs font-extrabold uppercase text-gold-400">VIDEO SLOT READY FOR UPLOAD</div>
+            <p class="text-xs sm:text-sm text-zinc-300 max-w-md">${v.notes}</p>
+          </div>
+        `;
+      }
+
+      const ytFallback = v.youtubeUrl
+        ? `<a href="${v.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-crimson-600 hover:bg-crimson-500 text-white font-mono text-[11px] font-extrabold uppercase transition">Tonton di YouTube ↗</a>`
+        : '';
+
+      openContentModal(v.badge, v.title, `
+        <div class="space-y-4">
+          ${playerHtml}
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-gold-400">
+            <span>SOURCE: ${v.duration} // JEJAK WANG LESAP ARCHIVE</span>
+            ${ytFallback}
+          </div>
+          <p class="text-sm text-zinc-300 leading-relaxed">${v.subtitle}</p>
+        </div>
+      `);
+    }
+
+    function renderArticles() {
+      const grid = document.getElementById('articles-grid');
+      if (!grid) return;
+      const featured = ARTICLES[0];
+      const secondary = ARTICLES.slice(1);
+
+      grid.innerHTML = `
+        <!-- Featured Lead Article (7 Columns) -->
+        <article onclick="openArticleModal('${featured.id}')"
+          class="lg:col-span-7 group cursor-pointer rounded-2xl bg-obsidian-950 border-2 border-crimson-600 shadow-[0_6px_0_#991B1B] overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-video overflow-hidden bg-obsidian-900">
+              <img src="${featured.cover}" onerror="this.src='https://placehold.co/960x540/0E0E12/DC2626?text=FEATURED+ARTICLE'"
+                alt="${featured.title}" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent"></div>
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-crimson-600 text-white font-mono text-[11px] font-extrabold uppercase border border-gold-400/50">${featured.tag}</span>
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="font-mono text-[11px] font-bold text-gold-400 uppercase">${featured.date} // ${featured.author}</div>
+              <h3 class="text-2xl sm:text-3xl font-black text-white leading-tight group-hover:text-gold-300 transition">${featured.title}</h3>
+              <p class="text-sm text-zinc-300 leading-relaxed">${featured.excerpt}</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-2">
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-crimson-600 group-hover:bg-gold-400 text-white group-hover:text-obsidian-950 font-mono text-xs font-extrabold uppercase transition">
+              Read Full Article →
+            </span>
+          </div>
+        </article>
+
+        <!-- Secondary Articles Stack (5 Columns) -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          ${secondary.map(art => `
+            <article onclick="openArticleModal('${art.id}')"
+              class="flex-1 group cursor-pointer rounded-2xl bg-obsidian-950 border-2 border-white/15 hover:border-gold-400 transition overflow-hidden shadow-[0_5px_0_#22222B] p-5 flex flex-col justify-between">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md bg-gold-400 text-obsidian-950 font-mono text-[10px] font-extrabold uppercase">${art.tag}</span>
+                  <span class="font-mono text-[10px] font-bold text-zinc-400">${art.date}</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-black text-white leading-snug group-hover:text-gold-300 transition">${art.title}</h3>
+                <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">${art.excerpt}</p>
+              </div>
+              <div class="pt-4 mt-2 border-t border-white/10 flex items-center justify-between font-mono text-xs font-extrabold text-crimson-400 group-hover:text-gold-400 transition">
+                <span>OPEN FULL ARTICLE →</span>
+                <span>READER</span>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function openArticleModal(articleId) {
+      const art = ARTICLES.find(a => a.id === articleId);
+      if (!art) return;
+      openContentModal(art.tag, art.title, `
+        <article class="space-y-5">
+          <img src="${art.cover}" onerror="this.src='https://placehold.co/960x540/0E0E12/FACC15?text=ARTICLE+COVER'"
+            alt="${art.title}" class="w-full aspect-video object-cover rounded-xl border border-white/15" />
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10 font-mono text-xs text-gold-400">
+            <span>BY ${art.author.toUpperCase()}</span>
+            <span>${art.date}</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight">${art.title}</h2>
+          <div class="space-y-4 text-sm sm:text-base text-zinc-300 leading-relaxed">
+            ${art.paragraphs.map(p => `<p>${p}</p>`).join('')}
+          </div>
+        </article>
+      `);
+    }
+
+    function setGalleryFilter(cat) {
+      activeGalleryFilter = cat;
+      renderGalleryControls();
+      renderGalleryGrid();
+    }
+
+    function renderGalleryControls() {
+      const bar = document.getElementById('gallery-filters');
+      if (!bar) return;
+      const filters = [
+        { id: 'ALL', label: 'All (6)' },
+        { id: 'INTERVIEW', label: 'Interviews' },
+        { id: 'EVIDENCE', label: 'Evidence' },
+        { id: 'INFOGRAPHIC', label: 'Visuals' }
+      ];
+      bar.innerHTML = filters.map(f => {
+        const active = activeGalleryFilter === f.id;
+        return `
+          <button onclick="setGalleryFilter('${f.id}')"
+            class="px-3.5 py-2 rounded-xl font-mono text-xs font-extrabold uppercase border-2 transition ${
+              active
+                ? 'bg-crimson-600 text-white border-gold-400 shadow-[0_3px_0_#FACC15]'
+                : 'bg-obsidian-900 text-zinc-300 border-white/15 hover:border-crimson-500'
+            }">
+            ${f.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderGalleryGrid() {
+      const grid = document.getElementById('gallery-grid');
+      if (!grid) return;
+      const items = GALLERY_ITEMS.filter(g => activeGalleryFilter === 'ALL' || g.category === activeGalleryFilter);
+      grid.innerHTML = items.map(item => `
+        <figure onclick="openPhotoModal('${item.id}')"
+          class="group cursor-pointer rounded-2xl bg-obsidian-900 border-2 border-white/15 hover:border-gold-400 overflow-hidden shadow-[0_5px_0_#22222B] transition">
+          <div class="relative aspect-[4/3] overflow-hidden bg-obsidian-950">
+            <img src="${item.src}" onerror="this.src='https://placehold.co/800x600/16161C/DC2626?text=PHOTO+SLOT'"
+              alt="${item.title}" class="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition duration-500" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-obsidian-950/90 text-gold-400 font-mono text-[10px] font-extrabold uppercase border border-gold-400/40">${item.tag}</span>
+            <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-crimson-600 text-white font-mono text-[10px] font-bold opacity-0 group-hover:opacity-100 transition">INSPECT ↗</div>
+          </div>
+          <figcaption class="p-4">
+            <div class="font-extrabold text-white text-sm sm:text-base group-hover:text-gold-300 transition">${item.title}</div>
+            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">${item.caption}</p>
+          </figcaption>
+        </figure>
+      `).join('');
+    }
+
+    function openPhotoModal(photoId) {
+      const item = GALLERY_ITEMS.find(g => g.id === photoId);
+      if (!item) return;
+      openContentModal(item.tag, item.title, `
+        <div class="space-y-4">
+          <img src="${item.src}" onerror="this.src='https://placehold.co/800x600/16161C/DC2626?text=PHOTO+EVIDENCE'"
+            alt="${item.title}" class="w-full h-auto max-h-[60vh] object-contain rounded-xl bg-black border border-white/15" />
+          <div>
+            <h4 class="text-lg font-black text-white">${item.title}</h4>
+            <p class="text-sm text-zinc-300 mt-1 leading-relaxed">${item.caption}</p>
+          </div>
+        </div>
+      `);
+    }
+
+    /* ---------------------------------------------------------------------
+       5. MILLISECOND TRANSFER TRACE SIMULATOR
+       --------------------------------------------------------------------- */
+    let simRaf = null;
+    let simRunning = false;
+    let simStartTs = 0;
+    let simBestMs = null;
+    const SIM_TOTAL_MS = 680;
+
+    function updateSimNodes(activeHop) {
+      document.querySelectorAll('.sim-node').forEach(el => {
+        const num = Number(el.getAttribute('data-node'));
+        if (num <= activeHop) {
+          el.classList.remove('bg-obsidian-900', 'border-white/15');
+          el.classList.add('bg-crimson-600', 'border-gold-400', 'shadow-[0_0_20px_rgba(220,38,38,0.55)]');
+        } else {
+          el.classList.remove('bg-crimson-600', 'border-gold-400', 'shadow-[0_0_20px_rgba(220,38,38,0.55)]');
+          el.classList.add('bg-obsidian-900', 'border-white/15');
+        }
+      });
+    }
+
+    function startTransferSim() {
+      try {
+        if (simRaf) cancelAnimationFrame(simRaf);
+        simRunning = true;
+        simStartTs = performance.now();
+
+        const startBtn = document.getElementById('sim-start-btn');
+        const freezeBtn = document.getElementById('sim-freeze-btn');
+        const resultPanel = document.getElementById('sim-result-panel');
+        const statusDot = document.getElementById('sim-status-dot');
+
+        startBtn.classList.add('hidden');
+        freezeBtn.classList.remove('hidden');
+        freezeBtn.disabled = false;
+        resultPanel.classList.add('hidden');
+        statusDot.className = 'w-3 h-3 rounded-full bg-crimson-500 animate-ping';
+
+        function step(now) {
+          if (!simRunning) return;
+          const elapsed = Math.min(SIM_TOTAL_MS, Math.round(now - simStartTs));
+          const pct = Math.min(100, (elapsed / SIM_TOTAL_MS) * 100);
+
+          let hop = 1;
+          let statusLabel = 'ALERT // RM10,000 departing victim account via Instant QR...';
+          if (elapsed >= 580) { hop = 4; statusLabel = 'LOST // Funds cashed out or routed beyond bank reversal.'; }
+          else if (elapsed >= 380) { hop = 3; statusLabel = 'LAYERING // Split across Mule Account #2 (commingled)...'; }
+          else if (elapsed >= 180) { hop = 2; statusLabel = 'HOP 02 // Landed in Mule Account #1...'; }
+
+          document.getElementById('sim-ms-display').textContent = `${elapsed} ms`;
+          document.getElementById('sim-progress').style.width = `${pct}%`;
+          document.getElementById('sim-status-text').textContent = statusLabel;
+          updateSimNodes(hop);
+
+          if (elapsed >= SIM_TOTAL_MS) {
+            concludeTransferSim(elapsed, true);
+            return;
+          }
+          simRaf = requestAnimationFrame(step);
+        }
+        simRaf = requestAnimationFrame(step);
+      } catch (e) {
+        showToast('Unable to run simulation in this browser.');
+      }
+    }
+
+    function triggerKillSwitch() {
+      if (!simRunning) return;
+      const elapsed = Math.min(SIM_TOTAL_MS, Math.round(performance.now() - simStartTs));
+      concludeTransferSim(elapsed, false);
+    }
+
+    function concludeTransferSim(elapsed, timedOut) {
+      if (simRaf) cancelAnimationFrame(simRaf);
+      simRaf = null;
+      simRunning = false;
+
+      const startBtn = document.getElementById('sim-start-btn');
+      const freezeBtn = document.getElementById('sim-freeze-btn');
+      const resultPanel = document.getElementById('sim-result-panel');
+      const resultTitle = document.getElementById('sim-result-title');
+      const resultDesc = document.getElementById('sim-result-desc');
+      const statusDot = document.getElementById('sim-status-dot');
+
+      freezeBtn.classList.add('hidden');
+      freezeBtn.disabled = true;
+      startBtn.classList.remove('hidden');
+      startBtn.textContent = 'Run Trace Again';
+
+      resultPanel.classList.remove('hidden', 'bg-crimson-950/90', 'border-crimson-500', 'text-white', 'bg-emerald-950/80', 'border-emerald-400');
+
+      let savedRM = 0;
+      if (!timedOut) {
+        if (elapsed < 180) savedRM = 10000;
+        else if (elapsed < 380) savedRM = 4500;
+        else if (elapsed < 580) savedRM = 1200;
+
+        if (simBestMs === null || elapsed < simBestMs) {
+          simBestMs = elapsed;
+          document.getElementById('sim-best-badge').classList.remove('hidden');
+          document.getElementById('sim-best-ms').textContent = `${simBestMs} ms`;
+        }
+      }
+
+      if (timedOut || savedRM === 0) {
+        statusDot.className = 'w-3 h-3 rounded-full bg-crimson-600';
+        resultPanel.classList.add('bg-crimson-950/90', 'border-crimson-500', 'text-white');
+        resultTitle.textContent = `INTERCEPT FAILED // RM0 CAUGHT (${elapsed} MS)`;
+        resultDesc.textContent = 'By the time a human reacts, instant transfers have cleared across mule accounts. In real life—where victims typically realise 30+ minutes later—banks cannot unilaterally reverse settled funds, driving Selangor’s <10% recovery rate.';
+      } else {
+        statusDot.className = 'w-3 h-3 rounded-full bg-emerald-400';
+        resultPanel.classList.add('bg-emerald-950/80', 'border-emerald-400', 'text-white');
+        resultTitle.textContent = `FREEZE TRIGGERED AT ${elapsed} MS // REMAINING CAUGHT: RM${savedRM.toLocaleString()}`;
+        resultDesc.textContent = 'Sharp reflexes—yet even anticipating the exact millisecond, balances drain rapidly after 180 ms. Because real victims do not know they are being scammed at the second of transfer, pre-scam verification is the only true defence.';
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       6. PERSPECTIVES MATRIX, DATASET & RISK AUDIT RENDERERS
+       --------------------------------------------------------------------- */
+    function selectPerspectiveTheme(id) {
+      activeThemeId = id;
+      renderPerspectiveMatrix();
+    }
+
+    function renderPerspectiveMatrix() {
+      const btnContainer = document.getElementById('theme-buttons');
+      const output = document.getElementById('theme-matrix-output');
+      if (!btnContainer || !output) return;
+
+      btnContainer.innerHTML = PERSPECTIVE_THEMES.map(t => {
+        const active = t.id === activeThemeId;
+        return `
+          <button onclick="selectPerspectiveTheme('${t.id}')"
+            class="px-3.5 py-2 rounded-xl font-mono text-xs font-extrabold uppercase border-2 transition ${
+              active
+                ? 'bg-crimson-600 text-white border-gold-400 shadow-[0_3px_0_#FACC15]'
+                : 'bg-obsidian-950 text-zinc-300 border-white/15 hover:border-crimson-500'
+            }">
+            ${t.label}
+          </button>
+        `;
+      }).join('');
+
+      const theme = PERSPECTIVE_THEMES.find(t => t.id === activeThemeId) || PERSPECTIVE_THEMES[0];
+      output.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-obsidian-950 border-2 border-crimson-600/60 p-5">
+            <div class="font-mono text-[11px] font-extrabold uppercase text-crimson-500 mb-2">01 // Scam Victims</div>
+            <p class="text-sm text-zinc-300 leading-relaxed">${theme.victim}</p>
+          </div>
+          <div class="rounded-2xl bg-obsidian-950 border-2 border-gold-400/70 p-5">
+            <div class="font-mono text-[11px] font-extrabold uppercase text-gold-400 mb-2">02 // Banking Institutions</div>
+            <p class="text-sm text-zinc-200 leading-relaxed">${theme.bank}</p>
+          </div>
+          <div class="rounded-2xl bg-obsidian-950 border-2 border-white/20 p-5">
+            <div class="font-mono text-[11px] font-extrabold uppercase text-zinc-300 mb-2">03 // PDRM Commercial Crime</div>
+            <p class="text-sm text-zinc-300 leading-relaxed">${theme.police}</p>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-crimson-600 border-2 border-gold-400 p-5 text-white shadow-[0_4px_0_#FACC15]">
+          <div class="font-mono text-[11px] font-extrabold uppercase text-gold-200">CROSS-PERSPECTIVE VERDICT</div>
+          <p class="text-sm sm:text-base font-extrabold mt-1">${theme.synthesis}</p>
+        </div>
+      `;
+    }
+
+    function setDatasetCategory(cat) {
+      datasetCategory = cat;
+      renderDatasetControls();
+      renderDatasetRecords();
+    }
+
+    function handleDatasetSearch(val) {
+      datasetQuery = val || '';
+      renderDatasetRecords();
+    }
+
+    function renderDatasetControls() {
+      const bar = document.getElementById('dataset-filter-bar');
+      if (!bar) return;
+      const filters = [
+        { id: 'ALL', label: 'All (7)' },
+        { id: 'VICTIM', label: 'Victims (3)' },
+        { id: 'BANK', label: 'Banking (2)' },
+        { id: 'POLICE', label: 'PDRM (2)' }
+      ];
+      bar.innerHTML = filters.map(f => {
+        const active = datasetCategory === f.id;
+        return `
+          <button onclick="setDatasetCategory('${f.id}')"
+            class="px-3.5 py-2 rounded-xl font-mono text-xs font-extrabold uppercase border-2 transition ${
+              active
+                ? 'bg-crimson-600 text-white border-gold-400 shadow-[0_3px_0_#FACC15]'
+                : 'bg-obsidian-900 text-zinc-300 border-white/15 hover:border-crimson-500'
+            }">
+            ${f.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderDatasetRecords() {
+      const container = document.getElementById('dataset-records');
+      if (!container) return;
+      const q = datasetQuery.trim().toLowerCase();
+      const filtered = RESEARCH_DATASET.filter(r => {
+        const matchCat = datasetCategory === 'ALL' || r.category === datasetCategory;
+        const matchText = !q || [r.id, r.title, r.channel, r.loss, r.refundStatus, r.keyFactor]
+          .some(field => field.toLowerCase().includes(q));
+        return matchCat && matchText;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="rounded-2xl bg-obsidian-900 border border-white/15 p-8 text-center">
+            <div class="font-bold text-white">No matching records found</div>
+            <p class="text-xs text-zinc-400 mt-1">Try searching for "Telegram", "Maybank", "RM72", or "Mule".</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(row => {
+        const badgeCls = row.category === 'VICTIM'
+          ? 'bg-crimson-600 text-white'
+          : row.category === 'BANK'
+            ? 'bg-gold-400 text-obsidian-950'
+            : 'bg-white text-obsidian-950';
+        return `
+          <article class="rounded-2xl bg-obsidian-900 border-2 border-white/10 hover:border-crimson-600/70 p-5 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="font-mono text-[11px] font-extrabold px-2.5 py-1 rounded-lg ${badgeCls}">${row.id} // ${row.category}</span>
+                <h3 class="font-extrabold text-white text-sm sm:text-base">${row.title}</h3>
+              </div>
+              <span class="font-mono text-[11px] font-bold text-gold-400 bg-obsidian-950 px-3 py-1 rounded-lg border border-white/10">${row.channel}</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+              <div class="rounded-xl bg-obsidian-950 border border-crimson-600/40 p-3">
+                <div class="font-mono text-[10px] font-extrabold uppercase text-crimson-400 mb-0.5">Loss / Scale</div>
+                <div class="font-bold text-white">${row.loss}</div>
+              </div>
+              <div class="rounded-xl bg-obsidian-950 border border-gold-400/40 p-3">
+                <div class="font-mono text-[10px] font-extrabold uppercase text-gold-400 mb-0.5">Recovery Status</div>
+                <div class="font-bold text-gold-200">${row.refundStatus}</div>
+              </div>
+              <div class="rounded-xl bg-obsidian-950 border border-white/10 p-3">
+                <div class="font-mono text-[10px] font-extrabold uppercase text-zinc-400 mb-0.5">Key Evidence</div>
+                <div class="text-zinc-300">${row.keyFactor}</div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function copyResearchSummary() {
+      const lines = [
+        'JEJAK WANG LESAP — MONEY SCAM: DO YOU GET YOUR MONEY BACK?',
+        'Selangor Reported Loss: RM72,000,000 (this year) | Under 10% recovered',
+        'PDRM Load: ~30 reports/day handled by ~20 officers (24-hour shift)',
+        '',
+        ...RESEARCH_DATASET.map(r => `[${r.id} | ${r.category}] ${r.title} | Scale: ${r.loss} | Status: ${r.refundStatus}`)
+      ].join('\n');
+
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = lines;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Dataset summary copied to clipboard.');
+      } catch (e) {
+        showToast('Clipboard copy blocked by browser.');
+      }
+    }
+
+    function toggleAuditFlag(id) {
+      if (checkedAuditFlags.has(id)) checkedAuditFlags.delete(id);
+      else checkedAuditFlags.add(id);
+      renderAuditChecklist();
+      updateAuditSummary();
+    }
+
+    function resetRiskAudit() {
+      checkedAuditFlags.clear();
+      renderAuditChecklist();
+      updateAuditSummary();
+      showToast('Threat diagnostic reset.');
+    }
+
+    function renderAuditChecklist() {
+      const list = document.getElementById('audit-checklist');
+      if (!list) return;
+      list.innerHTML = AUDIT_FLAGS.map(flag => {
+        const checked = checkedAuditFlags.has(flag.id);
+        return `
+          <button onclick="toggleAuditFlag('${flag.id}')" type="button"
+            class="w-full text-left rounded-xl border-2 p-4 transition flex items-start gap-3.5 ${
+              checked
+                ? 'bg-crimson-600 border-gold-400 text-white shadow-[0_3px_0_#FACC15]'
+                : 'bg-obsidian-950 border-white/15 text-zinc-200 hover:border-crimson-500'
+            }">
+            <div class="mt-0.5 w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 ${
+              checked ? 'bg-gold-400 border-obsidian-950 text-obsidian-950' : 'border-zinc-500'
+            }">
+              ${checked ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>' : ''}
+            </div>
+            <div>
+              <div class="font-extrabold text-sm sm:text-base">${flag.title}</div>
+              <p class="text-xs text-zinc-300 mt-0.5 leading-relaxed">${flag.desc}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateAuditSummary() {
+      const count = checkedAuditFlags.size;
+      const badge = document.getElementById('audit-count-badge');
+      const title = document.getElementById('audit-verdict-title');
+      const text = document.getElementById('audit-verdict-text');
+      const card = document.getElementById('audit-score-card');
+      if (!badge || !title || !text || !card) return;
+
+      badge.textContent = `${count} / ${AUDIT_FLAGS.length} FLAGS`;
+      card.classList.remove('bg-obsidian-950', 'bg-crimson-950', 'bg-crimson-600');
+
+      if (count === 0) {
+        card.classList.add('bg-obsidian-950');
+        title.textContent = 'LOW DETECTED RISK';
+        text.textContent = 'No red flags selected yet. Still verify unfamiliar bank accounts via PDRM’s Semak Mule portal before transferring.';
+      } else if (count === 1) {
+        card.classList.add('bg-crimson-950');
+        title.textContent = 'ELEVATED RISK — STOP & VERIFY';
+        text.textContent = 'Even a single warning sign warrants halting the transfer. Independently confirm via official bank apps or Semak Mule.';
+      } else {
+        card.classList.add('bg-crimson-600');
+        title.textContent = 'CRITICAL THREAT — DO NOT TRANSFER';
+        text.textContent = 'Multiple verified scam patterns detected. Cease all contact, never open links/APKs, and do not approve any instant transfer.';
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       7. ROAMING WALKING RINGGIT ENGINE ("DUIT JALAN-JALAN")
+       - Mix of bottom-edge walkers + free-roaming bills patrolling the site
+       - Clicking a bill makes it sprint away with an investigative pop tag
+       --------------------------------------------------------------------- */
+    let roamingEnabled = true;
+    let roamingRafId = null;
+    let roamingBills = [];
+
+    // Generates a fierce crimson-gold Malaysian Ringgit SVG with animated walking legs
+    function createWalkingRinggitSVG(spec) {
+      return `
+        <svg width="86" height="62" viewBox="0 0 86 62" xmlns="http://www.w3.org/2000/svg" class="roam-bill-bob">
+          <!-- Animated Walking Legs -->
+          <g stroke="#FACC15" stroke-width="3.2" stroke-linecap="round">
+            <line x1="32" y1="42" x2="26" y2="57" class="roam-leg-l" />
+            <line x1="54" y1="42" x2="60" y2="57" class="roam-leg-r" />
+          </g>
+          <!-- Little Sneakers -->
+          <circle cx="25" cy="58" r="2.8" fill="#DC2626" stroke="#FACC15" stroke-width="1.2" class="roam-leg-l" />
+          <circle cx="61" cy="58" r="2.8" fill="#DC2626" stroke="#FACC15" stroke-width="1.2" class="roam-leg-r" />
+          <!-- Banknote Body -->
+          <rect x="4" y="5" width="78" height="39" rx="7" fill="${spec.bg}" stroke="${spec.border}" stroke-width="2.6" />
+          <rect x="9" y="10" width="68" height="29" rx="4" fill="none" stroke="${spec.accent}" stroke-width="1.4" stroke-dasharray="3 2.5" />
+          <!-- Cool Noir Sunglasses Face -->
+          <rect x="14" y="17" width="18" height="7" rx="3" fill="#070709" stroke="#FACC15" stroke-width="1.2" />
+          <circle cx="19" cy="20.5" r="1.4" fill="#EF4444" />
+          <circle cx="27" cy="20.5" r="1.4" fill="#EF4444" />
+          <!-- Ringgit Value -->
+          <text x="54" y="25" text-anchor="middle" fill="${spec.text}" font-family="Inter, sans-serif" font-weight="900" font-size="13">${spec.label}</text>
+          <text x="54" y="34.5" text-anchor="middle" fill="${spec.sub}" font-family="JetBrains Mono, monospace" font-weight="800" font-size="6.2">RINGGIT MY</text>
+        </svg>
+      `;
+    }
+
+    function spawnRoamTag(x, y, text, isCaught) {
+      const layer = document.getElementById('roaming-money-layer');
+      if (!layer) return;
+      const tag = document.createElement('div');
+      tag.className = `roam-pop-tag px-3 py-1 rounded-lg font-mono text-[11px] font-extrabold uppercase border-2 shadow-lg whitespace-nowrap ${
+        isCaught
+          ? 'bg-gold-400 text-obsidian-950 border-obsidian-950'
+          : 'bg-crimson-600 text-white border-gold-400'
+      }`;
+      tag.style.left = `${Math.min(window.innerWidth - 90, Math.max(90, x))}px`;
+      tag.style.top = `${Math.max(85, y)}px`;
+      tag.textContent = text;
+      layer.appendChild(tag);
+      setTimeout(() => tag.remove(), 1200);
+    }
+
+    function initRoamingMoney() {
+      try {
+        const layer = document.getElementById('roaming-money-layer');
+        if (!layer) return;
+        layer.innerHTML = '';
+        roamingBills = [];
+
+        const specs = [
+          { label: 'RM100', bg: '#7F1D1D', border: '#FACC15', accent: '#EF4444', text: '#FEF08A', sub: '#FCA5A5', mode: 'floor' },
+          { label: 'RM50',  bg: '#16161C', border: '#DC2626', accent: '#FACC15', text: '#FACC15', sub: '#F87171', mode: 'floor' },
+          { label: 'RM100', bg: '#B91C1C', border: '#FDE047', accent: '#FEF08A', text: '#FFFFFF', sub: '#FDE047', mode: 'roam'  },
+          { label: 'RM50',  bg: '#0E0E12', border: '#FACC15', accent: '#DC2626', text: '#FDE047', sub: '#E4E4E7', mode: 'roam'  },
+          { label: 'RM20',  bg: '#991B1B', border: '#FACC15', accent: '#FACC15', text: '#FEF08A', sub: '#FECACA', mode: 'roam'  },
+          { label: 'RM10',  bg: '#18181B', border: '#EF4444', accent: '#FACC15', text: '#FFFFFF', sub: '#FACC15', mode: 'perimeter' }
+        ];
+
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+
+        specs.forEach((spec, idx) => {
+          const el = document.createElement('div');
+          el.className = 'roam-bill';
+          el.title = `Klik untuk cuba tahan ${spec.label}!`;
+          el.innerHTML = createWalkingRinggitSVG(spec);
+
+          const isFloor = spec.mode === 'floor';
+          const isPerim = spec.mode === 'perimeter';
+
+          const bill = {
+            el,
+            spec,
+            mode: spec.mode,
+            x: isFloor ? (idx === 0 ? 40 : Math.max(120, w - 160)) : (80 + Math.random() * Math.max(120, w - 220)),
+            y: isFloor ? (h - 74) : (isPerim ? 96 : (110 + Math.random() * Math.max(120, h - 240))),
+            vx: (Math.random() > 0.5 ? 1 : -1) * (isFloor ? (0.95 + idx * 0.25) : (0.75 + Math.random() * 0.75)),
+            vy: isFloor ? 0 : (isPerim ? 0 : (Math.random() > 0.5 ? 1 : -1) * (0.45 + Math.random() * 0.55)),
+            boost: 0,
+            side: 0 // Used by perimeter walker: 0=top, 1=right, 2=bottom, 3=left
+          };
+
+          // Interactive click: simulates stolen Ringgit escaping or being briefly frozen
+          el.addEventListener('click', () => {
+            bill.boost = 28;
+            bill.vx = (Math.random() > 0.5 ? 1 : -1) * (2.6 + Math.random() * 1.4);
+            if (!isFloor && !isPerim) {
+              bill.vy = (Math.random() > 0.5 ? 1 : -1) * (2.0 + Math.random() * 1.2);
+            }
+            const lines = [
+              `💸 ${spec.label} LARI 0.01s!`,
+              `⚡ ${spec.label} KE MULE ACCOUNT!`,
+              `🧊 CUBA FREEZE ${spec.label}!`,
+              `🚨 ${spec.label} LESAP!`
+            ];
+            const msg = lines[Math.floor(Math.random() * lines.length)];
+            spawnRoamTag(bill.x + 43, bill.y, msg, msg.includes('FREEZE'));
+          });
+
+          layer.appendChild(el);
+          roamingBills.push(bill);
+        });
+
+        startRoamingLoop();
+      } catch (err) {
+        // Silently fail if viewport unavailable
+      }
+    }
+
+    function startRoamingLoop() {
+      if (roamingRafId) cancelAnimationFrame(roamingRafId);
+
+      function animateBills() {
+        if (!roamingEnabled) return;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const billW = 88;
+        const billH = 64;
+        const topSafe = 74;
+
+        roamingBills.forEach(b => {
+          // Decay click sprint boost smoothly back to normal walking pace
+          if (b.boost > 0) {
+            b.boost -= 1;
+            if (b.boost === 0) {
+              b.vx = Math.sign(b.vx || 1) * (b.mode === 'floor' ? 1.15 : 0.95);
+              if (b.mode === 'roam') b.vy = Math.sign(b.vy || 1) * 0.65;
+            }
+          }
+
+          if (b.mode === 'floor') {
+            // Walks steadily back and forth along the bottom edge of the screen
+            b.x += b.vx;
+            b.y = h - billH - 8;
+            if (b.x <= 8) { b.x = 8; b.vx = Math.abs(b.vx); }
+            if (b.x >= w - billW - 8) { b.x = w - billW - 8; b.vx = -Math.abs(b.vx); }
+            const dir = b.vx < 0 ? -1 : 1;
+            b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0) scaleX(${dir})`;
+          } else if (b.mode === 'perimeter') {
+            // Patrols all 4 edges clockwise around the entire website viewport
+            const spd = b.boost > 0 ? 3.2 : 1.35;
+            let rot = 0;
+            if (b.side === 0) {
+              b.x += spd; b.y = topSafe; rot = 0;
+              if (b.x >= w - billW - 10) b.side = 1;
+            } else if (b.side === 1) {
+              b.y += spd; b.x = w - billW - 10; rot = 90;
+              if (b.y >= h - billH - 12) b.side = 2;
+            } else if (b.side === 2) {
+              b.x -= spd; b.y = h - billH - 12; rot = 180;
+              if (b.x <= 10) b.side = 3;
+            } else {
+              b.y -= spd; b.x = 10; rot = 270;
+              if (b.y <= topSafe) b.side = 0;
+            }
+            b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0) rotate(${rot}deg)`;
+          } else {
+            // Roams freely across the entire screen, bouncing cleanly off edges
+            b.x += b.vx;
+            b.y += b.vy;
+            if (b.x <= 8) { b.x = 8; b.vx = Math.abs(b.vx); }
+            if (b.x >= w - billW - 8) { b.x = w - billW - 8; b.vx = -Math.abs(b.vx); }
+            if (b.y <= topSafe) { b.y = topSafe; b.vy = Math.abs(b.vy); }
+            if (b.y >= h - billH - 12) { b.y = h - billH - 12; b.vy = -Math.abs(b.vy); }
+            const dir = b.vx < 0 ? -1 : 1;
+            b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0) scaleX(${dir})`;
+          }
+        });
+
+        roamingRafId = requestAnimationFrame(animateBills);
+      }
+
+      roamingRafId = requestAnimationFrame(animateBills);
+    }
+
+    function toggleRoamingMoney() {
+      roamingEnabled = !roamingEnabled;
+      const layer = document.getElementById('roaming-money-layer');
+      const label = document.getElementById('money-roam-label');
+      const dot = document.getElementById('money-roam-dot');
+
+      if (layer) layer.classList.toggle('hidden', !roamingEnabled);
+      if (label) label.textContent = roamingEnabled ? 'RM: ON' : 'RM: OFF';
+      if (dot) {
+        dot.className = roamingEnabled
+          ? 'w-2 h-2 rounded-full bg-gold-400 animate-pulse'
+          : 'w-2 h-2 rounded-full bg-zinc-500';
+      }
+
+      if (roamingEnabled) {
+        startRoamingLoop();
+        showToast('Duit Ringgit mula jalan-jalan keliling website!');
+      } else {
+        if (roamingRafId) cancelAnimationFrame(roamingRafId);
+        showToast('Animasi duit jalan-jalan dimatikan sementara.');
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       8. INITIALIZATION
+       --------------------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        renderVideoClips();
+        renderArticles();
+        renderGalleryControls();
+        renderGalleryGrid();
+        renderPerspectiveMatrix();
+        renderDatasetControls();
+        renderDatasetRecords();
+        renderAuditChecklist();
+        updateAuditSummary();
+        initRoamingMoney();
+      } catch (err) {
+        showToast('Some interactive modules encountered an error.');
+      }
+    });
+  </script>
+</body>
+</html>
